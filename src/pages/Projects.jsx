@@ -1,9 +1,12 @@
 import React from 'react'
+import Work from '../components/Work'
+import Footer from '../components/Footer'
 
-const Projects = () => {
-  return (
-    <div>Projects</div>
-  )
-}
+const Projects = () => (
+    <>
+        <Work />
+        <Footer />
+    </>
+)
 
 export default Projects

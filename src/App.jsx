@@ -2,6 +2,10 @@ import React from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 
 import Home from './pages/Home'
+import Projects from './pages/Projects'
+import Services from './pages/Services'
+import About from './pages/About'
+import Contact from './pages/Contact'
 import Nav from './components/Nav'
 
 const App = () => {
@@ -11,9 +15,10 @@ const App = () => {
 
       <Routes>
         <Route path="/" element={<Home />} />
-        {/* All content lives on the single-page Home layout (#home, #projects,
-            #services, #about, #contact anchors). Any other/old path just
-            redirects back to "/" so bookmarked or typed links never 404. */}
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>

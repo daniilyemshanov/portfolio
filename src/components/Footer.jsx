@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import s from './Footer.module.css'
 import logo from '/public/logo.png'
 import { useLanguage } from '../i18n/LanguageContext'
+import { Link } from 'react-router-dom'
 import { fade, viewportOnce } from '../motion'
 
 const Footer = () => {
@@ -17,7 +18,7 @@ const Footer = () => {
                 variants={fade}
             >
                 <div className={s.main}>
-                    <a href="#home" className={s.brand}>
+                    <Link to="/" className={s.brand}>
                         <img
                             src={logo}
                             alt="Daniil"
@@ -28,7 +29,7 @@ const Footer = () => {
                             <span>Daniil</span>
                             <small>{t.footer.role}</small>
                         </div>
-                    </a>
+                    </Link>
 
                     <p className={s.text}>
                         {t.footer.description}
@@ -50,11 +51,11 @@ const Footer = () => {
                     </span>
 
                     <nav className={s.nav}>
-                        <a href="#home">{t.footer.nav.home}</a>
-                        <a href="#projects">{t.footer.nav.projects}</a>
-                        <a href="#services">{t.footer.nav.services}</a>
-                        <a href="#about">{t.footer.nav.about}</a>
-                        <a href="#contact">{t.footer.nav.contact}</a>
+                        <Link to="/">{t.footer.nav.home}</Link>
+                        <Link to="/projects">{t.footer.nav.projects}</Link>
+                        <Link to="/services">{t.footer.nav.services}</Link>
+                        <Link to="/about">{t.footer.nav.about}</Link>
+                        <Link to="/contact">{t.footer.nav.contact}</Link>
                     </nav>
 
                     <div className={s.socials}>

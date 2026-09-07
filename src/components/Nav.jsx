@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import s from './Nav.module.css'
 import { useLanguage } from '../i18n/LanguageContext'
+import { Link } from 'react-router-dom'
 
 const HIDE_AFTER = 80 // px scrolled before hiding is allowed
 const SCROLL_DELTA = 5 // px of movement needed to trigger a change
@@ -65,52 +66,52 @@ const Nav = () => {
         <nav className={`${s.Navbar} ${hidden ? s.hidden : ''}`}>
             <header className={s.nav}>
 
-                <a href="#home" className={s.logo} onClick={closeMenu}>
+                <Link to="/" className={s.logo} onClick={closeMenu}>
                     <img
                         src="/ChatGPT Image 28 авг. 2026 г., 18_25_57.png"
                         alt="Daniil"
                     />
-                </a>
+                </Link>
 
                 <div className={`${s.links} ${menuOpen ? s.open : ''}`}>
-                    <a href="#home" className={s.link} onClick={closeMenu}>
+                    <Link to="/" className={s.link} onClick={closeMenu}>
                         {t.nav.home}
-                    </a>
+                    </Link>
 
-                    <a href="#projects" className={s.link} onClick={closeMenu}>
+                    <Link to="/projects" className={s.link} onClick={closeMenu}>
                         {t.nav.projects}
-                    </a>
+                    </Link>
 
-                    <a href="#services" className={s.link} onClick={closeMenu}>
+                    <Link to="/services" className={s.link} onClick={closeMenu}>
                         {t.nav.services}
-                    </a>
+                    </Link>
 
-                    <a href="#about" className={s.link} onClick={closeMenu}>
+                    <Link to="/about" className={s.link} onClick={closeMenu}>
                         {t.nav.about}
-                    </a>
+                    </Link>
 
-                    <a href="#contact" className={s.link} onClick={closeMenu}>
+                    <Link to="/contact" className={s.link} onClick={closeMenu}>
                         {t.nav.contact}
-                    </a>
+                    </Link>
 
                     <div className={s.mobileActions}>
                         <LangSwitch className={s.btns} />
 
-                        <a
+                        <Link
                             className={s.talkButton}
-                            href="#contact"
+                            to="/contact"
                             onClick={closeMenu}
                         >
                             {t.nav.talk} <span>→</span>
-                        </a>
+                        </Link>
                     </div>
                 </div>
 
                 <LangSwitch className={s.btns} />
 
-                <a className={s.talkButton} href="#contact">
+                <Link className={s.talkButton} to="/contact">
                     {t.nav.talk} <span>→</span>
-                </a>
+                </Link>
 
                 <button
                     className={`${s.burger} ${menuOpen ? s.active : ''}`}

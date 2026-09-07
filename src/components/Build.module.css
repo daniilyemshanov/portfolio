@@ -359,7 +359,30 @@
     }
 
     .visual {
-        display: none;
+        display: flex;
+        min-height: 420px;
+        padding-top: 20px;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .visual img {
+        width: min(100%, 430px);
+        height: 430px;
+        object-fit: cover;
+        object-position: 55% top;
+        mask-image: linear-gradient(to bottom,
+            black 0%,
+            black 82%,
+            transparent 100%);
+    }
+
+    .visualGlow {
+        top: 70px;
+        right: 50%;
+        transform: translateX(50%);
+        width: 360px;
+        height: 360px;
     }
 }
 
@@ -406,5 +429,23 @@
     .skill {
         height: 36px;
         padding: 0 10px;
+    }
+
+    .visual {
+        min-height: 360px;
+        padding-top: 10px;
+        margin: 0 -6px;
+    }
+
+    .visual img {
+        width: min(100%, 360px);
+        height: 360px;
+        object-position: 55% top;
+    }
+
+    .visualGlow {
+        width: 280px;
+        height: 280px;
+        top: 50px;
     }
 }

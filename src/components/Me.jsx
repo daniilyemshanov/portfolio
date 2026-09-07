@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import s from './Me.module.css'
 import { useLanguage } from '../i18n/LanguageContext'
 import { fadeUp, fadeUpSoft, viewportOnce } from '../motion'
@@ -30,14 +31,14 @@ const Me = () => {
                     </p>
 
                     <div className={s.buttons}>
-                        <a href="#projects" className={s.primary}>
+                        <Link to="/projects" className={s.primary}>
                             {t.me.viewWork}
                             <span>↗</span>
-                        </a>
+                        </Link>
 
-                        <a href="#contact" className={s.secondary}>
+                        <Link to="/contact" className={s.secondary}>
                             {t.me.contactMe}
-                        </a>
+                        </Link>
                     </div>
 
                     <div className={s.stack}>
