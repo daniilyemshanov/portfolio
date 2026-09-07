@@ -255,6 +255,32 @@
 
 /* LINK */
 
+.links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.linkSecondary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    font-size: 12px;
+    text-decoration: none;
+    color: #737d8f;
+    transition: color 0.2s ease;
+}
+
+.linkSecondary span {
+    font-size: 14px;
+}
+
+.linkSecondary:hover {
+    color: #e1e7f1;
+}
+
 .link {
     display: flex;
     align-items: center;

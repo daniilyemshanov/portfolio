@@ -40,6 +40,7 @@ export const translations = {
             title: 'Selected Work',
             description: "A selection of projects I've designed and developed.",
             viewProject: 'View project',
+            liveSite: 'Live site',
             projects: {
                 UrbanKey: {
                     type: 'REAL ESTATE PLATFORM',
@@ -159,6 +160,21 @@ export const translations = {
                 },
             },
         },
+        faq: {
+            label: 'FAQ',
+            titleLine1: 'Questions,',
+            titleLine2: 'answered.',
+            description: 'A few common questions about my work and the projects I build.',
+            items: [
+                { question: 'What technologies do you use?', answer: 'I mainly work with React, JavaScript, CSS, React Router, Supabase, REST APIs and responsive UI techniques.' },
+                { question: 'Do you build websites from scratch?', answer: 'Yes. I can take a project from the initial idea and structure through development, responsive adaptation and deployment.' },
+                { question: 'How can I contact you?', answer: 'You can contact me through Telegram, email or the contact form on this website.' },
+                { question: 'Do you provide post-launch support?', answer: 'Yes. I can help with fixes, improvements, integrations and further development after launch.' },
+                { question: 'Do you work with clients remotely?', answer: 'Yes. I can work remotely and communicate online throughout the project.' },
+                { question: 'Can I order frontend development only?', answer: 'Yes. I can work specifically on the frontend, including responsive layouts, interactions and API integration.' },
+                { question: 'Can you improve an existing website?', answer: 'Yes. I can redesign, refactor or extend an existing website and add new functionality.' },
+            ],
+        },
         connect: {
             label: 'Get in touch',
             titleLine1: 'Have a project in mind?',
@@ -246,6 +262,7 @@ export const translations = {
             title: 'Избранные проекты',
             description: 'Подборка проектов, которые я спроектировал и разработал.',
             viewProject: 'Смотреть проект',
+            liveSite: 'Открыть сайт',
             projects: {
                 UrbanKey: {
                     type: 'ПЛАТФОРМА НЕДВИЖИМОСТИ',
@@ -364,6 +381,21 @@ export const translations = {
                         'Публикую, тестирую и оптимизирую финальный продукт для реальных пользователей.',
                 },
             },
+        },
+        faq: {
+            label: 'FAQ',
+            titleLine1: 'Ответы на',
+            titleLine2: 'частые вопросы.',
+            description: 'Несколько ответов на частые вопросы о моей работе и проектах.',
+            items: [
+                { question: 'Какие технологии вы используете?', answer: 'В основном я работаю с React, JavaScript, CSS, React Router, Supabase, REST API и адаптивной вёрсткой.' },
+                { question: 'Вы делаете сайты с нуля?', answer: 'Да. Могу провести проект от идеи и структуры до разработки, адаптации под устройства и запуска.' },
+                { question: 'Как связаться с вами?', answer: 'Связаться со мной можно через Telegram, email или форму обратной связи на сайте.' },
+                { question: 'Поддерживаете ли вы сайт после запуска?', answer: 'Да. Могу заниматься исправлениями, улучшениями, интеграциями и дальнейшей разработкой после запуска.' },
+                { question: 'Работаете ли вы с клиентами удалённо?', answer: 'Да. Работаю удалённо и поддерживаю связь онлайн на протяжении всего проекта.' },
+                { question: 'Можно ли заказать только frontend?', answer: 'Да. Могу заниматься только frontend-разработкой: адаптивной вёрсткой, интерактивом и интеграцией API.' },
+                { question: 'Можно ли доработать уже существующий сайт?', answer: 'Да. Могу переработать дизайн, улучшить код, добавить новый функционал или расширить существующий сайт.' },
+            ],
         },
         connect: {
             label: 'Связаться',

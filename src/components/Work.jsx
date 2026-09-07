@@ -7,14 +7,22 @@ const projectMeta = [
     {
         key: 'UrbanKey',
         tags: ['React', 'Supabase', 'AI', 'Telegram Bot'],
-        image: 'images/urbankey.png',
-        link: 'https://urbankeyy.vercel.app/',
+        image: {
+            ru: '/urbankey/screens/hero-desktop.png',
+            en: '/urbankey/screens/en/hero-desktop.png',
+        },
+        link: '/projects/urbankey',
+        externalLink: 'https://urbankeyy.vercel.app/',
     },
     {
         key: 'Realestatein',
         tags: ['React', 'JavaScript', 'Supabase', 'CSS Modules'],
-        image: '/06edc737-9ba2-4ef9-a219-2dbbe967151e.png',
-        link: 'https://realestatein.vercel.app/',
+        image: {
+            ru: '/realestatein/screens/ru/home.png',
+            en: '/realestatein/screens/en/home.png',
+        },
+        link: '/projects/realestatein',
+        externalLink: 'https://realestatein.vercel.app/',
     },
 ]
 
@@ -22,6 +30,8 @@ const WorkCard = ({
     project,
     info,
     viewProjectLabel,
+    liveSiteLabel,
+    lang,
     reverse,
 }) => {
     if (!info) return null
@@ -36,7 +46,7 @@ const WorkCard = ({
         >
             <div className={s.preview}>
                 <img
-                    src={project.image}
+                    src={typeof project.image === 'string' ? project.image : (project.image[lang] || project.image.en)}
                     alt={`${info.title} preview`}
                 />
             </div>
@@ -58,22 +68,35 @@ const WorkCard = ({
                     ))}
                 </div>
 
-                <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={s.link}
-                >
-                    {viewProjectLabel}
-                    <span>→</span>
-                </a>
+                <div className={s.links}>
+                    <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={s.link}
+                    >
+                        {viewProjectLabel}
+                        <span>→</span>
+                    </a>
+                    {project.externalLink && (
+                        <a
+                            href={project.externalLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={s.linkSecondary}
+                        >
+                            {liveSiteLabel}
+                            <span>↗</span>
+                        </a>
+                    )}
+                </div>
             </div>
         </motion.article>
     )
 }
 
 const Work = () => {
-    const { t } = useLanguage()
+    const { lang, t } = useLanguage()
 
     const work = t?.work
 
@@ -117,6 +140,8 @@ const Work = () => {
                                 project={project}
                                 info={info}
                                 viewProjectLabel={work.viewProject}
+                                liveSiteLabel={work.liveSite}
+                                lang={lang}
                                 reverse={index % 2 !== 0}
                             />
                         )
