@@ -7,7 +7,7 @@ const projectMeta = [
     {
         key: 'UrbanKey',
         tags: ['React', 'Supabase', 'AI', 'Telegram Bot'],
-        image: 'images/Urbankey.png',
+        image: 'images/urbankey.png',
         link: 'https://urbankeyy.vercel.app/',
     },
     {
