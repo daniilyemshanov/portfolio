@@ -29,6 +29,8 @@ const Connect = () => {
         contact: '',
         message: '',
     })
+    const [errors, setErrors] = useState({})
+    const [status, setStatus] = useState('idle') // 'idle' | 'submitting' | 'sent'
 
     const handleChange = (e) => {
         const { name, value } = e.target
@@ -37,19 +39,52 @@ const Connect = () => {
             ...prev,
             [name]: value,
         }))
+
+        if (errors[name]) {
+            setErrors((prev) => ({
+                ...prev,
+                [name]: '',
+            }))
+        }
+    }
+
+    const validate = () => {
+        const next = {}
+        if (form.name.trim().length < 2) {
+            next.name = t.connect.errors.name
+        }
+        if (form.contact.trim().length < 3) {
+            next.contact = t.connect.errors.contact
+        }
+        if (form.message.trim().length < 10) {
+            next.message = t.connect.errors.message
+        }
+        return next
     }
 
     const handleSubmit = (e) => {
         e.preventDefault()
 
-        console.log(form)
+        const nextErrors = validate()
+        if (Object.keys(nextErrors).length > 0) {
+            setErrors(nextErrors)
+            return
+        }
+
+        setStatus('submitting')
+        setTimeout(() => {
+            setStatus('sent')
+        }, 400)
+    }
+
+    const handleReset = () => {
+        setForm({ name: '', contact: '', message: '' })
+        setErrors({})
+        setStatus('idle')
     }
 
     return (
         <section className={s.connect} id="contact">
-            <div className={s.glow} />
-            <div className={s.glowSecond} />
-
             <div className={s.block}>
                 <motion.div
                     className={s.heading}
@@ -113,8 +148,6 @@ const Connect = () => {
                     viewport={viewportOnce}
                     variants={fadeUp}
                 >
-                    <div className={s.formGlow} />
-
                     <div className={s.formInfo}>
                         <span className={s.formNumber}>
                             {t.connect.formNumber}
@@ -136,94 +169,135 @@ const Connect = () => {
                         </div>
                     </div>
 
-                    <form
-                        className={s.form}
-                        onSubmit={handleSubmit}
-                    >
-                        <div className={s.inputGroup}>
-                            <label htmlFor="name">
-                                {t.connect.labelName}
-                            </label>
-
-                            <div className={s.inputWrapper}>
-                                <span className={s.inputNumber}>
-                                    01
-                                </span>
-
-                                <input
-                                    id="name"
-                                    name="name"
-                                    type="text"
-                                    placeholder={t.connect.placeholderName}
-                                    value={form.name}
-                                    onChange={handleChange}
-                                    required
-                                />
+                    {status === 'sent' ? (
+                        <div className={s.successBox} role="status">
+                            <span className={s.successBadge}>OK</span>
+                            <h4>{t.connect.successTitle}</h4>
+                            <p>{t.connect.successText}</p>
+                            <div className={s.successActions}>
+                                <a
+                                    href="https://t.me/dleaR1"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className={s.telegramQuick}
+                                >
+                                    <span>{t.connect.telegramCta}</span>
+                                    <span>↗</span>
+                                </a>
+                                <button
+                                    type="button"
+                                    className={s.resetBtn}
+                                    onClick={handleReset}
+                                >
+                                    {t.connect.sendAnother}
+                                </button>
                             </div>
                         </div>
-
-                        <div className={s.inputGroup}>
-                            <label htmlFor="contact">
-                                {t.connect.labelContact}
-                            </label>
-
-                            <div className={s.inputWrapper}>
-                                <span className={s.inputNumber}>
-                                    02
-                                </span>
-
-                                <input
-                                    id="contact"
-                                    name="contact"
-                                    type="text"
-                                    placeholder={t.connect.placeholderContact}
-                                    value={form.contact}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-                        </div>
-
-                        <div className={s.inputGroup}>
-                            <label htmlFor="message">
-                                {t.connect.labelMessage}
-                            </label>
-
-                            <div className={s.inputWrapper}>
-                                <span className={s.inputNumber}>
-                                    03
-                                </span>
-
-                                <textarea
-                                    id="message"
-                                    name="message"
-                                    placeholder={t.connect.placeholderMessage}
-                                    rows="5"
-                                    value={form.message}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-                        </div>
-
-                        <button
-                            type="submit"
-                            className={s.submit}
+                    ) : (
+                        <form
+                            className={s.form}
+                            onSubmit={handleSubmit}
+                            noValidate
                         >
-                            <span>{t.connect.submit}</span>
+                            <div className={s.inputGroup}>
+                                <label htmlFor="name">
+                                    {t.connect.labelName}
+                                </label>
 
-                            <span className={s.submitArrow}>
-                                ↗
-                            </span>
-                        </button>
-                    </form>
+                                <div className={`${s.inputWrapper} ${errors.name ? s.inputError : ''}`}>
+                                    <span className={s.inputNumber}>
+                                        01
+                                    </span>
+
+                                    <input
+                                        id="name"
+                                        name="name"
+                                        type="text"
+                                        placeholder={t.connect.placeholderName}
+                                        value={form.name}
+                                        onChange={handleChange}
+                                        aria-invalid={Boolean(errors.name)}
+                                    />
+                                </div>
+                                {errors.name && (
+                                    <span className={s.errorText} role="alert">
+                                        {errors.name}
+                                    </span>
+                                )}
+                            </div>
+
+                            <div className={s.inputGroup}>
+                                <label htmlFor="contact-handle">
+                                    {t.connect.labelContact}
+                                </label>
+
+                                <div className={`${s.inputWrapper} ${errors.contact ? s.inputError : ''}`}>
+                                    <span className={s.inputNumber}>
+                                        02
+                                    </span>
+
+                                    <input
+                                        id="contact-handle"
+                                        name="contact"
+                                        type="text"
+                                        placeholder={t.connect.placeholderContact}
+                                        value={form.contact}
+                                        onChange={handleChange}
+                                        aria-invalid={Boolean(errors.contact)}
+                                    />
+                                </div>
+                                {errors.contact && (
+                                    <span className={s.errorText} role="alert">
+                                        {errors.contact}
+                                    </span>
+                                )}
+                            </div>
+
+                            <div className={s.inputGroup}>
+                                <label htmlFor="message">
+                                    {t.connect.labelMessage}
+                                </label>
+
+                                <div className={`${s.inputWrapper} ${errors.message ? s.inputError : ''}`}>
+                                    <span className={s.inputNumber}>
+                                        03
+                                    </span>
+
+                                    <textarea
+                                        id="message"
+                                        name="message"
+                                        placeholder={t.connect.placeholderMessage}
+                                        rows="5"
+                                        value={form.message}
+                                        onChange={handleChange}
+                                        aria-invalid={Boolean(errors.message)}
+                                    />
+                                </div>
+                                {errors.message && (
+                                    <span className={s.errorText} role="alert">
+                                        {errors.message}
+                                    </span>
+                                )}
+                            </div>
+
+                            <button
+                                type="submit"
+                                className={s.submit}
+                                disabled={status === 'submitting'}
+                            >
+                                <span>
+                                    {status === 'submitting'
+                                        ? t.connect.submitting
+                                        : t.connect.submit}
+                                </span>
+
+                                <span className={s.submitArrow}>
+                                    ↗
+                                </span>
+                            </button>
+                        </form>
+                    )}
                 </motion.div>
-
-                <div className={s.bottom}>
-                    <span>© {new Date().getFullYear()} Daniil</span>
-
-                    <span>{t.connect.builtWith}</span>
-                </div>
             </div>
         </section>
     )

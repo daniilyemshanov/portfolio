@@ -24,6 +24,16 @@ const projectMeta = [
         link: '/projects/realestatein',
         externalLink: 'https://realestatein.vercel.app/',
     },
+    {
+        key: 'Savio',
+        tags: ['React', 'Gemini AI', 'Supabase', 'Tailwind CSS'],
+        image: {
+            ru: '/savio/screens/ru/hero.png',
+            en: '/savio/screens/en/hero.png',
+        },
+        link: '/projects/savio',
+        externalLink: 'https://savio-three.vercel.app/',
+    },
 ]
 
 const WorkCard = ({
@@ -114,9 +124,9 @@ const Work = () => {
                     viewport={viewportOnce}
                     variants={fadeUp}
                 >
-                    <h3>{work.kicker}</h3>
+                    <span className={s.kicker}>{work.kicker}</span>
 
-                    <h1>{work.title}</h1>
+                    <h2>{work.title}</h2>
 
                     <p>{work.description}</p>
                 </motion.div>

@@ -1,18 +1,6 @@
 import s from './Build.module.css'
 import { useLanguage } from '../i18n/LanguageContext'
 
-const skillKeys = [
-    'React',
-    'JavaScript',
-    'HTML',
-    'CSS',
-    'React Router',
-    'Supabase',
-    'REST API',
-    'Git',
-    'Figma',
-]
-
 const Build = () => {
     const { t, lang } = useLanguage()
 
@@ -50,34 +38,10 @@ const Build = () => {
                         {t.build.freelance}
                         <i></i>
                     </div>
-
-                    <div className={s.skills}>
-                        <div className={s.skillsTop}>
-                            <span>{t.build.techStackLabel}</span>
-                            <span>01 — 09</span>
-                        </div>
-
-                        <div className={s.skillsList}>
-                            {skillKeys.map((skill, index) => (
-                                <div className={s.skill} key={skill}>
-                                    <span className={s.skillNumber}>
-                                        0{index + 1}
-                                    </span>
-
-                                    <span className={s.skillName}>
-                                        {skill}
-                                    </span>
-
-                                    <span className={s.arrow}>↗</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
                 </div>
 
                 <div className={s.visual}>
                     <img src="/preview (1).webp" alt="Daniil — Frontend Developer" />
-                    <div className={s.visualGlow}></div>
                 </div>
             </div>
         </section>

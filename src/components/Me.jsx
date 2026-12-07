@@ -2,9 +2,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import s from './Me.module.css'
 import { useLanguage } from '../i18n/LanguageContext'
-import { fadeUp, fadeUpSoft, viewportOnce } from '../motion'
-
-const fieldOrder = ['name', 'role', 'stack', 'database', 'focus', 'status']
+import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '../motion'
 
 const Me = () => {
     const { t } = useLanguage()
@@ -13,7 +11,7 @@ const Me = () => {
         <section className={s.me} id="about">
             <div className={s.block}>
                 <motion.div
-                    className={s.content}
+                    className={s.header}
                     initial="hidden"
                     whileInView="visible"
                     viewport={viewportOnce}
@@ -21,14 +19,40 @@ const Me = () => {
                 >
                     <span className={s.label}>{t.me.label}</span>
 
-                    <h1>
+                    <h2>
                         {t.me.name}
                         <span>{t.me.role}</span>
-                    </h1>
+                    </h2>
+                </motion.div>
 
-                    <p>
-                        {t.me.description}
-                    </p>
+                <motion.div
+                    className={s.facts}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={viewportOnce}
+                    variants={staggerContainer}
+                >
+                    {t.me.facts.map((fact) => (
+                        <motion.article
+                            className={s.factCard}
+                            key={fact.num}
+                            variants={staggerItem}
+                        >
+                            <span className={s.factNum}>{fact.num}</span>
+                            <h3>{fact.title}</h3>
+                            <p>{fact.text}</p>
+                        </motion.article>
+                    ))}
+                </motion.div>
+
+                <motion.div
+                    className={s.summary}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={viewportOnce}
+                    variants={fadeUp}
+                >
+                    <p>{t.me.description}</p>
 
                     <div className={s.buttons}>
                         <Link to="/projects" className={s.primary}>
@@ -39,71 +63,6 @@ const Me = () => {
                         <Link to="/contact" className={s.secondary}>
                             {t.me.contactMe}
                         </Link>
-                    </div>
-
-                    <div className={s.stack}>
-                        <span>React</span>
-                        <span>JavaScript</span>
-                        <span>Supabase</span>
-                    </div>
-                </motion.div>
-
-                <motion.div
-                    className={s.visual}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={viewportOnce}
-                    variants={fadeUpSoft}
-                >
-                    <div className={s.window}>
-                        <div className={s.windowHeader}>
-                            <div className={s.dots}>
-                                <span />
-                                <span />
-                                <span />
-                            </div>
-
-                            <span className={s.fileName}>
-                                {t.me.fileName}
-                            </span>
-
-                            <span className={s.windowNumber}>
-                                01
-                            </span>
-                        </div>
-
-                        <div className={s.code}>
-                            <div className={s.bracket}>{'{'}</div>
-
-                            {fieldOrder.map((key, index) => (
-                                <div className={s.codeRow} key={key}>
-                                    <span className={s.key}>
-                                        "{t.me.fields[key]}"
-                                    </span>
-
-                                    <span className={s.colon}>:</span>
-
-                                    <span className={s.value}>
-                                        "{t.me.values[key]}"
-                                    </span>
-
-                                    {index !== fieldOrder.length - 1 && (
-                                        <span className={s.comma}>,</span>
-                                    )}
-                                </div>
-                            ))}
-
-                            <div className={s.bracket}>{'}'}</div>
-                        </div>
-                    </div>
-
-                    <div className={s.floating}>
-                        <span className={s.floatingDot} />
-                        <span>{t.me.building}</span>
-                    </div>
-
-                    <div className={s.year}>
-                        2026
                     </div>
                 </motion.div>
             </div>

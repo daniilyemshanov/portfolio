@@ -4,62 +4,9 @@
     padding: 90px 0 40px;
     overflow: hidden;
 
-    background:
-        radial-gradient(ellipse 70% 100% at 50% 100%,
-            rgba(91, 76, 180, 0.14),
-            transparent 65%),
-        linear-gradient(180deg,
-            #0a0d14 0%,
-            #080b12 100%);
+    background: var(--bg-elevated);
 
-    border-top: 1px solid #202632;
-}
-
-.footer::before {
-    content: '';
-
-    position: absolute;
-    top: 0;
-    left: 50%;
-
-    width: 55%;
-    height: 1px;
-
-    transform: translateX(-50%);
-
-    background: linear-gradient(90deg,
-            transparent,
-            rgba(117, 140, 255, 0.8),
-            rgba(174, 92, 255, 0.8),
-            transparent);
-
-    box-shadow:
-        0 0 30px rgba(117, 140, 255, 0.3),
-        0 0 70px rgba(117, 140, 255, 0.12);
-}
-
-.footer::after {
-    content: '';
-
-    position: absolute;
-    inset: 0;
-
-    pointer-events: none;
-
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.018) 1px,
-            transparent 1px),
-        linear-gradient(90deg,
-            rgba(255, 255, 255, 0.018) 1px,
-            transparent 1px);
-
-    background-size: 55px 55px;
-
-    mask-image: linear-gradient(to bottom,
-            rgba(0, 0, 0, 0.75),
-            transparent 80%);
-
-    opacity: 0.4;
+    border-top: 1px solid var(--border);
 }
 
 .block {
@@ -67,7 +14,7 @@
     z-index: 1;
 
     width: 90%;
-    max-width: 1176px;
+    max-width: var(--container);
     margin: 0 auto;
 }
 
@@ -111,13 +58,13 @@
 }
 
 .brandText small {
-    font-family: monospace;
+    font-family: var(--font-mono);
 
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 1px;
     text-transform: uppercase;
 
-    color: #626c7e;
+    color: #8f9bb3;
 }
 
 .text {
@@ -128,13 +75,13 @@
     font-size: 18px;
     line-height: 1.7;
 
-    color: #7b869b;
+    color: #9aa4b7;
 }
 
 .email {
     justify-self: end;
 
-    font-family: monospace;
+    font-family: var(--font-mono);
 
     font-size: 14px;
     letter-spacing: 0.3px;
@@ -173,12 +120,12 @@
 }
 
 .copy {
-    font-family: monospace;
+    font-family: var(--font-mono);
 
     font-size: 12px;
     letter-spacing: 0.5px;
 
-    color: #596375;
+    color: #8f9bb3;
 }
 
 .nav {
@@ -189,13 +136,13 @@
 
 .nav a,
 .socials a {
-    font-family: monospace;
+    font-family: var(--font-mono);
 
     font-size: 13px;
 
     text-decoration: none;
 
-    color: #697386;
+    color: #9aa4b7;
 
     transition:
         color 0.25s ease,
@@ -298,6 +245,6 @@
     .copy,
     .nav a,
     .socials a {
-        font-size: 11px;
+        font-size: 12px;
     }
 }

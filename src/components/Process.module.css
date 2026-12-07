@@ -2,12 +2,12 @@
     width: 100%;
     padding: 110px 0;
 
-    background: #05070b;
+    background: var(--bg);
 }
 
 .block {
     width: 90%;
-    max-width: 1176px;
+    max-width: var(--container);
     margin: 0 auto;
 }
 

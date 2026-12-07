@@ -54,6 +54,12 @@ export const translations = {
                     description:
                         'A modern real-estate platform with property listings, contact forms and informative pages.',
                 },
+                Savio: {
+                    type: 'AI E-COMMERCE MARKETPLACE',
+                    title: 'SAVIO',
+                    description:
+                        'A curated marketplace with a Gemini-powered AI assistant, smart product comparison and 3-language support.',
+                },
             },
         },
         what: {
@@ -87,31 +93,35 @@ export const translations = {
             },
         },
         me: {
-            label: "Hello, I'm",
+            label: 'About',
             name: 'Daniil',
-            role: 'Frontend Developer',
+            role: 'Frontend & Full-Stack Developer',
             description:
-                'I design and develop modern websites and web applications with a focus on clean UI, performance and real functionality.',
+                'I build end-to-end web products — from React and CSS Modules interfaces to FastAPI, PostgreSQL, Telegram bots and Playwright parsers. Studying Software Engineering at IT Park University (Tashkent), IT Academy Frontend graduate, English B1.',
             viewWork: 'View my work',
             contactMe: 'Contact me',
-            fileName: 'developer.json',
-            building: 'building for web',
-            fields: {
-                name: 'name',
-                role: 'role',
-                stack: 'stack',
-                database: 'database',
-                focus: 'focus',
-                status: 'status',
-            },
-            values: {
-                name: 'Daniil',
-                role: 'Frontend Developer',
-                stack: 'React, JavaScript',
-                database: 'Supabase',
-                focus: 'Modern UI',
-                status: 'Available',
-            },
+            facts: [
+                {
+                    num: '01',
+                    title: 'Full-Stack',
+                    text: 'React, Vite, JS, CSS Modules, Supabase + Python, FastAPI, PostgreSQL, aiogram.',
+                },
+                {
+                    num: '02',
+                    title: 'Commercial Prod',
+                    text: 'Built and maintain UrbanKey (urbankey.uz) — RU/EN/UZ real-estate platform with Binotel Smart CRM, analytics and Telegram autoposting.',
+                },
+                {
+                    num: '03',
+                    title: '1st Place · IT League 2026',
+                    text: 'Team Lead in a 2-person team — built the SAVIO marketplace MVP with an AI shopping assistant.',
+                },
+                {
+                    num: '04',
+                    title: 'Automation & Foundation',
+                    text: 'Telegram bots and parsers (Python, Playwright, multi-provider LLM routing). IT Park University, IT Academy, English B1.',
+                },
+            ],
         },
         certificates: {
             label: 'Certificates',
@@ -200,6 +210,17 @@ export const translations = {
             labelMessage: 'Tell me about the project',
             placeholderMessage: 'I need a website for...',
             submit: 'Send request',
+            submitting: 'Sending...',
+            successTitle: 'Request prepared',
+            successText:
+                'Thanks! Your message has been validated. For the fastest reply, reach out directly on Telegram.',
+            telegramCta: 'Open Telegram',
+            sendAnother: 'Send another message',
+            errors: {
+                name: 'Please enter your name (at least 2 characters).',
+                contact: 'Please enter a Telegram handle or email.',
+                message: 'Please describe your project (at least 10 characters).',
+            },
             builtWith: 'Designed & built with React',
         },
         footer: {
@@ -276,6 +297,12 @@ export const translations = {
                     description:
                         'Современная платформа недвижимости с каталогом объектов, формами обратной связи и информационными страницами.',
                 },
+                Savio: {
+                    type: 'AI-МАРКЕТПЛЕЙС',
+                    title: 'SAVIO',
+                    description:
+                        'Кураторский маркетплейс с AI-помощником на базе Gemini, умным сравнением товаров и поддержкой 3 языков.',
+                },
             },
         },
         what: {
@@ -309,31 +336,35 @@ export const translations = {
             },
         },
         me: {
-            label: 'Привет, я',
+            label: 'Обо мне',
             name: 'Даниил',
-            role: 'Frontend-разработчик',
+            role: 'Frontend & Full-Stack разработчик',
             description:
-                'Я проектирую и разрабатываю современные сайты и веб-приложения с акцентом на чистый интерфейс, производительность и реальный функционал.',
+                'Делаю продукты под ключ — от интерфейса на React и CSS Modules до бэкенда на FastAPI, PostgreSQL, Telegram-ботов и парсеров на Playwright. Учусь на Software Engineering в IT Park University (Ташкент), закончил Frontend в IT Academy, английский B1.',
             viewWork: 'Смотреть работы',
             contactMe: 'Написать мне',
-            fileName: 'developer.json',
-            building: 'создаю для веба',
-            fields: {
-                name: 'имя',
-                role: 'роль',
-                stack: 'стек',
-                database: 'база данных',
-                focus: 'фокус',
-                status: 'статус',
-            },
-            values: {
-                name: 'Даниил',
-                role: 'Frontend-разработчик',
-                stack: 'React, JavaScript',
-                database: 'Supabase',
-                focus: 'Современный UI',
-                status: 'Свободен',
-            },
+            facts: [
+                {
+                    num: '01',
+                    title: 'Full-Stack',
+                    text: 'React, Vite, JS, CSS Modules, Supabase + Python, FastAPI, PostgreSQL, aiogram. Продукты под ключ — от UI до деплоя и автоматизаций.',
+                },
+                {
+                    num: '02',
+                    title: 'Коммерческий прод',
+                    text: 'Создал и поддерживаю UrbanKey (urbankey.uz) — трёхъязычную платформу недвижимости (RU/EN/UZ) с Binotel Smart CRM, аналитикой и автопостингом в Telegram.',
+                },
+                {
+                    num: '03',
+                    title: '1 место на IT League 2026',
+                    text: 'Team Lead в команде из двух человек — собрали маркетплейс-MVP SAVIO с AI-ассистентом.',
+                },
+                {
+                    num: '04',
+                    title: 'Автоматизация и база',
+                    text: 'Telegram-боты и парсеры (Python, Playwright, мульти-провайдерный роутинг LLM). IT Park University (Ташкент), IT Academy, английский B1.',
+                },
+            ],
         },
         certificates: {
             label: 'Сертификаты',
@@ -422,6 +453,17 @@ export const translations = {
             labelMessage: 'Расскажите о проекте',
             placeholderMessage: 'Мне нужен сайт для...',
             submit: 'Отправить заявку',
+            submitting: 'Отправка...',
+            successTitle: 'Заявка оформлена',
+            successText:
+                'Спасибо! Данные проверены. Для самого быстрого ответа напишите напрямую в Telegram.',
+            telegramCta: 'Написать в Telegram',
+            sendAnother: 'Отправить ещё',
+            errors: {
+                name: 'Введите имя (минимум 2 символа).',
+                contact: 'Укажите Telegram или email для связи.',
+                message: 'Опишите задачу (минимум 10 символов).',
+            },
             builtWith: 'Спроектировано и создано на React',
         },
         footer: {

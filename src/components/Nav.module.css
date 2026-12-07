@@ -3,11 +3,8 @@
     top: 0;
     z-index: 100;
     width: 100%;
-    background: linear-gradient(90deg,
-            #06070c 0%,
-            #06070c 65%,
-            #0c0a18 100%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
     transition: top 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: top;
 }
@@ -21,8 +18,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
-    max-width: 1176px;
+    width: 90%;
+    max-width: var(--container);
     height: 78px;
     margin: 0 auto;
 }
@@ -60,7 +57,7 @@
 
 .link {
     position: relative;
-    color: #9297a8;
+    color: #9aa4b7;
     font-size: 14px;
     font-weight: 400;
     letter-spacing: 0.01em;
@@ -75,23 +72,6 @@
     transform: translateY(-2px);
 }
 
-.links .link::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -8px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #a855f7, #3b82f6);
-    transform: translateX(-50%) scale(0);
-    opacity: 0;
-    box-shadow: 0 0 10px rgba(124, 77, 255, 0.7);
-    transition:
-        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.35s ease;
-}
-
 .links .link::after {
     content: "";
     position: absolute;
@@ -100,22 +80,16 @@
     width: 0;
     height: 1px;
     border-radius: 10px;
-    background: linear-gradient(90deg, #a855f7, #3b82f6);
+    background: var(--accent);
     transform: translateX(-50%);
     opacity: 0;
-    box-shadow: 0 0 8px rgba(124, 77, 255, 0.45);
     transition:
-        width 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.4s ease;
-}
-
-.links .link:hover::before {
-    transform: translateX(-50%) scale(1);
-    opacity: 1;
+        width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.25s ease;
 }
 
 .links .link:hover::after {
-    width: 28px;
+    width: 24px;
     opacity: 0.9;
 }
 
@@ -133,7 +107,7 @@
     border: none;
     outline: none;
     background: transparent;
-    color: #777d8d;
+    color: #9aa4b7;
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
@@ -235,12 +209,13 @@
 
 @media (max-width: 760px) {
     .hidden {
-        top: -72px;
+        top: 0;
     }
     .nav {
         position: relative;
         height: 72px;
         padding: 0 20px;
+        width: 100%;
     }
 
     .nav>.btns,
@@ -250,13 +225,7 @@
 
     .burger {
         display: block;
-
-        /* Pin to the viewport instead of relying on the sticky header —
-           guarantees it never scrolls away, while page scroll stays
-           completely free (no overflow locking). */
-        position: fixed;
-        top: 14px;
-        right: 20px;
+        position: relative;
         z-index: 150;
     }
 
@@ -422,10 +391,6 @@
         padding: 0 16px;
     }
 
-    .burger {
-        right: 16px;
-    }
-
     .links {
         width: 88vw;
         padding-left: 30px;
@@ -461,14 +426,9 @@
 }
 
 .talkButton:hover {
-    color: #ffffff;
-    border-color: rgba(124, 77, 255, 0.55);
-    background: linear-gradient(135deg,
-            rgba(124, 77, 255, 0.1),
-            rgba(59, 130, 246, 0.06));
-    box-shadow:
-        0 0 25px rgba(124, 77, 255, 0.12),
-        inset 0 0 20px rgba(124, 77, 255, 0.035);
+    color: var(--text);
+    border-color: var(--accent);
+    background: var(--accent-soft);
     transform: translateY(-2px);
 }
 
