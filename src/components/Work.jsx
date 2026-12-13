@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import s from './Work.module.css'
 import { useLanguage } from '../i18n/LanguageContext'
 import { fadeUp, fadeUpSoft, viewportOnce } from '../motion'
@@ -8,8 +9,8 @@ const projectMeta = [
         key: 'UrbanKey',
         tags: ['React', 'Supabase', 'AI', 'Telegram Bot'],
         image: {
-            ru: '/urbankey/screens/hero-desktop.png',
-            en: '/urbankey/screens/en/hero-desktop.png',
+            ru: '/urbankey/screens/hero-desktop.webp',
+            en: '/urbankey/screens/en/hero-desktop.webp',
         },
         link: '/projects/urbankey',
         externalLink: 'https://urbankeyy.vercel.app/',
@@ -18,8 +19,8 @@ const projectMeta = [
         key: 'Realestatein',
         tags: ['React', 'JavaScript', 'Supabase', 'CSS Modules'],
         image: {
-            ru: '/realestatein/screens/ru/home.png',
-            en: '/realestatein/screens/en/home.png',
+            ru: '/realestatein/screens/ru/home.webp',
+            en: '/realestatein/screens/en/home.webp',
         },
         link: '/projects/realestatein',
         externalLink: 'https://realestatein.vercel.app/',
@@ -28,11 +29,21 @@ const projectMeta = [
         key: 'Savio',
         tags: ['React', 'Gemini AI', 'Supabase', 'Tailwind CSS'],
         image: {
-            ru: '/savio/screens/ru/hero.png',
-            en: '/savio/screens/en/hero.png',
+            ru: '/savio/screens/ru/hero.webp',
+            en: '/savio/screens/en/hero.webp',
         },
         link: '/projects/savio',
         externalLink: 'https://savio-three.vercel.app/',
+    },
+    {
+        key: 'ApexGym',
+        tags: ['React', 'Vite', 'React Router', 'CSS Modules', 'i18n'],
+        image: {
+            ru: '/apex-gym/screens/hero-desktop-ru.webp',
+            en: '/apex-gym/screens/hero-desktop-en.webp',
+        },
+        link: '/projects/apex-gym',
+        externalLink: 'https://apex-gym-tashkent.vercel.app/',
     },
 ]
 
@@ -43,8 +54,10 @@ const WorkCard = ({
     liveSiteLabel,
     lang,
     reverse,
+    cardHeadingAs = 'h3',
 }) => {
     if (!info) return null
+    const CardHeading = cardHeadingAs
 
     return (
         <motion.article
@@ -57,7 +70,11 @@ const WorkCard = ({
             <div className={s.preview}>
                 <img
                     src={typeof project.image === 'string' ? project.image : (project.image[lang] || project.image.en)}
-                    alt={`${info.title} preview`}
+                    alt={info.alt || `${info.title} interface preview`}
+                    width="1024"
+                    height="640"
+                    loading="lazy"
+                    decoding="async"
                 />
             </div>
 
@@ -66,7 +83,7 @@ const WorkCard = ({
                     {info.type}
                 </span>
 
-                <h2>{info.title}</h2>
+                <CardHeading>{info.title}</CardHeading>
 
                 <p>{info.description}</p>
 
@@ -79,15 +96,13 @@ const WorkCard = ({
                 </div>
 
                 <div className={s.links}>
-                    <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <Link
+                        to={project.link}
                         className={s.link}
                     >
                         {viewProjectLabel}
-                        <span>→</span>
-                    </a>
+                        <span aria-hidden="true">→</span>
+                    </Link>
                     {project.externalLink && (
                         <a
                             href={project.externalLink}
@@ -96,7 +111,7 @@ const WorkCard = ({
                             className={s.linkSecondary}
                         >
                             {liveSiteLabel}
-                            <span>↗</span>
+                            <span aria-hidden="true">↗</span>
                         </a>
                     )}
                 </div>
@@ -105,7 +120,7 @@ const WorkCard = ({
     )
 }
 
-const Work = () => {
+const Work = ({ headingAs = 'h2' }) => {
     const { lang, t } = useLanguage()
 
     const work = t?.work
@@ -113,6 +128,9 @@ const Work = () => {
     if (!work) {
         return null
     }
+
+    const HeadingTag = headingAs
+    const cardHeadingAs = headingAs === 'h1' ? 'h2' : 'h3'
 
     return (
         <section className={s.work} id="projects">
@@ -126,7 +144,7 @@ const Work = () => {
                 >
                     <span className={s.kicker}>{work.kicker}</span>
 
-                    <h2>{work.title}</h2>
+                    <HeadingTag>{work.title}</HeadingTag>
 
                     <p>{work.description}</p>
                 </motion.div>
@@ -153,6 +171,7 @@ const Work = () => {
                                 liveSiteLabel={work.liveSite}
                                 lang={lang}
                                 reverse={index % 2 !== 0}
+                                cardHeadingAs={cardHeadingAs}
                             />
                         )
                     })}

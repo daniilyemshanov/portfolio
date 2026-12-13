@@ -7,7 +7,7 @@ import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '../motion'
 const channelMeta = [
     {
         key: 'Telegram',
-        href: 'https://t.me/dleaR1',
+        href: 'https://t.me/dleaRx',
         className: s.telegram,
     },
     {
@@ -22,14 +22,18 @@ const channelMeta = [
     },
 ]
 
-const Connect = () => {
+const Connect = ({ headingAs = 'h2' }) => {
     const { t } = useLanguage()
+    const HeadingTag = headingAs
+    const SubHeading = headingAs === 'h1' ? 'h2' : 'h3'
     const [form, setForm] = useState({
         name: '',
         contact: '',
         message: '',
+        website: '',
     })
     const [errors, setErrors] = useState({})
+    const [submitError, setSubmitError] = useState('')
     const [status, setStatus] = useState('idle') // 'idle' | 'submitting' | 'sent'
 
     const handleChange = (e) => {
@@ -45,6 +49,10 @@ const Connect = () => {
                 ...prev,
                 [name]: '',
             }))
+        }
+
+        if (submitError) {
+            setSubmitError('')
         }
     }
 
@@ -62,8 +70,10 @@ const Connect = () => {
         return next
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault()
+
+        if (status === 'submitting') return
 
         const nextErrors = validate()
         if (Object.keys(nextErrors).length > 0) {
@@ -72,14 +82,37 @@ const Connect = () => {
         }
 
         setStatus('submitting')
-        setTimeout(() => {
+        setSubmitError('')
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: form.name.trim(),
+                    contact: form.contact.trim(),
+                    message: form.message.trim(),
+                    website: form.website,
+                }),
+            })
+
+            const data = await response.json().catch(() => null)
+
+            if (!response.ok || !data?.ok) {
+                throw new Error(data?.error || 'Request failed')
+            }
+
             setStatus('sent')
-        }, 400)
+        } catch {
+            setStatus('idle')
+            setSubmitError(t.connect.errors.submit)
+        }
     }
 
     const handleReset = () => {
-        setForm({ name: '', contact: '', message: '' })
+        setForm({ name: '', contact: '', message: '', website: '' })
         setErrors({})
+        setSubmitError('')
         setStatus('idle')
     }
 
@@ -97,10 +130,10 @@ const Connect = () => {
                         {t.connect.label}
                     </span>
 
-                    <h2>
+                    <HeadingTag>
                         {t.connect.titleLine1}
                         <span>{t.connect.titleLine2}</span>
-                    </h2>
+                    </HeadingTag>
 
                     <p>
                         {t.connect.description}
@@ -126,7 +159,7 @@ const Connect = () => {
                             rel={
                                 channel.key === 'Email'
                                     ? undefined
-                                    : 'noreferrer'
+                                    : 'noopener noreferrer'
                             }
                             className={`${s.channel} ${channel.className}`}
                             variants={staggerItem}
@@ -153,11 +186,11 @@ const Connect = () => {
                             {t.connect.formNumber}
                         </span>
 
-                        <h3>
+                        <SubHeading>
                             {t.connect.formTitleLine1}
                             <br />
                             <span>{t.connect.formTitleLine2}</span>
-                        </h3>
+                        </SubHeading>
 
                         <p>
                             {t.connect.formDescription}
@@ -172,13 +205,13 @@ const Connect = () => {
                     {status === 'sent' ? (
                         <div className={s.successBox} role="status">
                             <span className={s.successBadge}>OK</span>
-                            <h4>{t.connect.successTitle}</h4>
+                            <SubHeading>{t.connect.successTitle}</SubHeading>
                             <p>{t.connect.successText}</p>
                             <div className={s.successActions}>
                                 <a
-                                    href="https://t.me/dleaR1"
+                                    href="https://t.me/dleaRx"
                                     target="_blank"
-                                    rel="noreferrer"
+                                    rel="noopener noreferrer"
                                     className={s.telegramQuick}
                                 >
                                     <span>{t.connect.telegramCta}</span>
@@ -199,6 +232,18 @@ const Connect = () => {
                             onSubmit={handleSubmit}
                             noValidate
                         >
+                            <div className={s.honeypot} aria-hidden="true">
+                                <label htmlFor="website">Website</label>
+                                <input
+                                    id="website"
+                                    name="website"
+                                    type="text"
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                    value={form.website}
+                                    onChange={handleChange}
+                                />
+                            </div>
                             <div className={s.inputGroup}>
                                 <label htmlFor="name">
                                     {t.connect.labelName}
@@ -279,6 +324,19 @@ const Connect = () => {
                                     </span>
                                 )}
                             </div>
+
+                            {submitError && (
+                                <p className={s.submitError} role="alert">
+                                    {submitError}{' '}
+                                    <a
+                                        href="https://t.me/dleaRx"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        @dleaRx
+                                    </a>
+                                </p>
+                            )}
 
                             <button
                                 type="submit"

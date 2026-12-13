@@ -1,9 +1,8 @@
 import { motion } from 'framer-motion'
 import s from './Footer.module.css'
-import logo from '/public/logo.png'
 import { useLanguage } from '../i18n/LanguageContext'
 import { Link } from 'react-router-dom'
-import { fade, viewportOnce } from '../motion'
+import { fade } from '../motion'
 
 const Footer = () => {
     const { t } = useLanguage()
@@ -20,8 +19,12 @@ const Footer = () => {
                 <div className={s.main}>
                     <Link to="/" className={s.brand}>
                         <img
-                            src={logo}
+                            src="/logo.webp"
                             alt="Daniil"
+                            width="70"
+                            height="48"
+                            loading="lazy"
+                            decoding="async"
                             className={s.logo}
                         />
 
@@ -60,9 +63,9 @@ const Footer = () => {
 
                     <div className={s.socials}>
                         <a
-                            href="https://t.me/dleaR1"
+                            href="https://t.me/dleaRx"
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                         >
                             {t.footer.socials.Telegram}
                         </a>
@@ -74,7 +77,7 @@ const Footer = () => {
                         <a
                             href="https://github.com/daniilyemshanov"
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                         >
                             {t.footer.socials.GitHub}
                         </a>

@@ -4,7 +4,9 @@ import Footer from '../components/Footer'
 
 const Contact = () => (
     <>
-        <Connect />
+        <main>
+            <Connect headingAs="h1" />
+        </main>
         <Footer />
     </>
 )

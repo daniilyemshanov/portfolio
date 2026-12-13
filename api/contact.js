@@ -17,6 +17,7 @@ function escapeHtml(value) {
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
 }
 
 export default async function handler(req, res) {
@@ -50,14 +51,18 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true })
     }
 
-    if (!name || !contact || !message) {
+    const cleanName = typeof name === 'string' ? name.trim() : ''
+    const cleanContact = typeof contact === 'string' ? contact.trim() : ''
+    const cleanMessage = typeof message === 'string' ? message.trim() : ''
+
+    if (!cleanName || !cleanContact || !cleanMessage) {
         return res.status(400).json({ ok: false, error: 'Missing required fields' })
     }
 
     if (
-        String(name).length > MAX_FIELD_LENGTH ||
-        String(contact).length > MAX_FIELD_LENGTH ||
-        String(message).length > MAX_FIELD_LENGTH
+        cleanName.length > MAX_FIELD_LENGTH ||
+        cleanContact.length > MAX_FIELD_LENGTH ||
+        cleanMessage.length > MAX_FIELD_LENGTH
     ) {
         return res.status(400).json({ ok: false, error: 'Field too long' })
     }
@@ -74,12 +79,12 @@ export default async function handler(req, res) {
     const text = [
         '📬 <b>Новая заявка с сайта</b>',
         '',
-        `👤 <b>Имя:</b> ${escapeHtml(name)}`,
-        `📞 <b>Контакт:</b> ${escapeHtml(contact)}`,
+        `👤 <b>Имя:</b> ${escapeHtml(cleanName)}`,
+        `📞 <b>Контакт:</b> ${escapeHtml(cleanContact)}`,
         `🕒 <b>Время:</b> ${submittedAt}`,
         '',
         '💬 <b>Сообщение:</b>',
-        `<blockquote>${escapeHtml(message)}</blockquote>`,
+        `<blockquote>${escapeHtml(cleanMessage)}</blockquote>`,
     ].join('\n')
 
     try {
@@ -88,6 +93,7 @@ export default async function handler(req, res) {
             {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
+                signal: AbortSignal.timeout(8000),
                 body: JSON.stringify({
                     chat_id: TELEGRAM_CHAT_ID,
                     text,

@@ -1,25 +1,47 @@
 import { useEffect, useRef, useState } from 'react'
 import s from './Nav.module.css'
 import { useLanguage } from '../i18n/LanguageContext'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 const HIDE_AFTER = 80 // px scrolled before hiding is allowed
 const SCROLL_DELTA = 5 // px of movement needed to trigger a change
+
+const LangSwitch = ({ className, lang, setLang }) => (
+    <div className={className} role="group" aria-label="Language switch">
+        <button
+            type="button"
+            className={s.btn}
+            aria-pressed={lang === 'en'}
+            onClick={() => setLang('en')}
+        >
+            EN
+        </button>
+        <span aria-hidden="true">/</span>
+        <button
+            type="button"
+            className={s.btn}
+            aria-pressed={lang === 'ru'}
+            onClick={() => setLang('ru')}
+        >
+            RU
+        </button>
+    </div>
+)
 
 const Nav = () => {
     const [menuOpen, setMenuOpen] = useState(false)
     const [hidden, setHidden] = useState(false)
     const lastScrollY = useRef(typeof window !== 'undefined' ? window.scrollY : 0)
     const { lang, setLang, t } = useLanguage()
+    const { pathname } = useLocation()
 
     const closeMenu = () => setMenuOpen(false)
+    const isHidden = hidden && !menuOpen
+    const isActive = (path) =>
+        path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(`${path}/`)
 
     useEffect(() => {
-        // Never hide the nav while the mobile menu is open.
-        if (menuOpen) {
-            setHidden(false)
-            return
-        }
+        if (menuOpen) return
 
         const handleScroll = () => {
             const currentY = window.scrollY
@@ -40,77 +62,83 @@ const Nav = () => {
         return () => window.removeEventListener('scroll', handleScroll)
     }, [menuOpen])
 
-    const LangSwitch = ({ className }) => (
-        <div className={className}>
-            <button
-                type="button"
-                className={s.btn}
-                aria-pressed={lang === 'en'}
-                onClick={() => setLang('en')}
-            >
-                EN
-            </button>
-            <span>/</span>
-            <button
-                type="button"
-                className={s.btn}
-                aria-pressed={lang === 'ru'}
-                onClick={() => setLang('ru')}
-            >
-                RU
-            </button>
-        </div>
-    )
-
     return (
-        <nav className={`${s.Navbar} ${hidden ? s.hidden : ''}`}>
-            <header className={s.nav}>
+        <header className={`${s.Navbar} ${isHidden ? s.hidden : ''}`}>
+            <nav className={s.nav} aria-label="Main navigation">
 
                 <Link to="/" className={s.logo} onClick={closeMenu}>
                     <img
-                        src="/ChatGPT Image 28 авг. 2026 г., 18_25_57.png"
+                        src="/nav-logo.webp"
                         alt="Daniil"
+                        width="100"
+                        height="33"
+                        decoding="async"
                     />
                 </Link>
 
                 <div className={`${s.links} ${menuOpen ? s.open : ''}`}>
-                    <Link to="/" className={s.link} onClick={closeMenu}>
+                    <Link
+                        to="/"
+                        className={`${s.link} ${isActive('/') ? s.activeLink : ''}`}
+                        aria-current={isActive('/') ? 'page' : undefined}
+                        onClick={closeMenu}
+                    >
                         {t.nav.home}
                     </Link>
 
-                    <Link to="/projects" className={s.link} onClick={closeMenu}>
+                    <Link
+                        to="/projects"
+                        className={`${s.link} ${isActive('/projects') ? s.activeLink : ''}`}
+                        aria-current={isActive('/projects') ? 'page' : undefined}
+                        onClick={closeMenu}
+                    >
                         {t.nav.projects}
                     </Link>
 
-                    <Link to="/services" className={s.link} onClick={closeMenu}>
+                    <Link
+                        to="/services"
+                        className={`${s.link} ${isActive('/services') ? s.activeLink : ''}`}
+                        aria-current={isActive('/services') ? 'page' : undefined}
+                        onClick={closeMenu}
+                    >
                         {t.nav.services}
                     </Link>
 
-                    <Link to="/about" className={s.link} onClick={closeMenu}>
+                    <Link
+                        to="/about"
+                        className={`${s.link} ${isActive('/about') ? s.activeLink : ''}`}
+                        aria-current={isActive('/about') ? 'page' : undefined}
+                        onClick={closeMenu}
+                    >
                         {t.nav.about}
                     </Link>
 
-                    <Link to="/contact" className={s.link} onClick={closeMenu}>
+                    <Link
+                        to="/contact"
+                        className={`${s.link} ${isActive('/contact') ? s.activeLink : ''}`}
+                        aria-current={isActive('/contact') ? 'page' : undefined}
+                        onClick={closeMenu}
+                    >
                         {t.nav.contact}
                     </Link>
 
                     <div className={s.mobileActions}>
-                        <LangSwitch className={s.btns} />
+                        <LangSwitch className={s.btns} lang={lang} setLang={setLang} />
 
                         <Link
                             className={s.talkButton}
                             to="/contact"
                             onClick={closeMenu}
                         >
-                            {t.nav.talk} <span>→</span>
+                            {t.nav.talk} <span aria-hidden="true">→</span>
                         </Link>
                     </div>
                 </div>
 
-                <LangSwitch className={s.btns} />
+                <LangSwitch className={s.btns} lang={lang} setLang={setLang} />
 
                 <Link className={s.talkButton} to="/contact">
-                    {t.nav.talk} <span>→</span>
+                    {t.nav.talk} <span aria-hidden="true">→</span>
                 </Link>
 
                 <button
@@ -123,7 +151,7 @@ const Nav = () => {
                     <span />
                 </button>
 
-            </header>
+            </nav>
 
             {menuOpen && (
                 <div
@@ -131,7 +159,7 @@ const Nav = () => {
                     onClick={closeMenu}
                 />
             )}
-        </nav>
+        </header>
     )
 }
 

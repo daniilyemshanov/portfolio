@@ -41,7 +41,14 @@ const Build = () => {
                 </div>
 
                 <div className={s.visual}>
-                    <img src="/preview (1).webp" alt="Daniil — Frontend Developer" />
+                    <img
+                        src="/preview (1).webp"
+                        alt="Daniil Yemshanov — Frontend Developer"
+                        width="600"
+                        height="620"
+                        decoding="async"
+                        fetchPriority="high"
+                    />
                 </div>
             </div>
         </section>

@@ -88,22 +88,31 @@
         opacity 0.25s ease;
 }
 
-.links .link:hover::after {
+.links .link:hover::after,
+.links .link.activeLink::after {
     width: 24px;
     opacity: 0.9;
+}
+
+.link.activeLink {
+    color: var(--text);
 }
 
 .btns {
     display: flex;
     align-items: center;
-    gap: 9px;
-    color: #414552;
+    gap: 4px;
+    color: #5b6375;
     font-size: 13px;
     animation: fadeIn 0.7s ease 0.3s both;
 }
 
 .btn {
-    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 8px;
     border: none;
     outline: none;
     background: transparent;
@@ -273,6 +282,9 @@
     }
 
     .links .link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
         font-size: 22px;
         opacity: 0;
         transform: translateX(20px);
@@ -325,6 +337,12 @@
 
     .mobileActions .btns {
         animation: none;
+    }
+
+    .mobileActions .btn {
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 14px;
     }
 
     .mobileActions .talkButton {

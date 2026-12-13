@@ -51,14 +51,14 @@ export default function Realestatein() {
         <h1>Real<span>estatein</span></h1>
         <p className={s.lead}>{copy.lead}</p><p className={s.text}>{copy.text}</p>
         <div className={s.tags}>{stack.map(x=><span key={x}>{x}</span>)}</div>
-        <div className={s.actions}><a href="https://realestatein.vercel.app/" target="_blank" rel="noreferrer" className={s.primary}>{copy.open}<ArrowUpRight size={17}/></a><a href="https://github.com/" target="_blank" rel="noreferrer" className={s.secondary}>{copy.source}</a></div>
+        <div className={s.actions}><a href="https://realestatein.vercel.app/" target="_blank" rel="noopener noreferrer" className={s.primary}>{copy.open}<ArrowUpRight size={17}/></a><a href="https://github.com/daniilyemshanov" target="_blank" rel="noopener noreferrer" className={s.secondary}>{copy.source}</a></div>
       </div>
-      <div className={s.heroVisual}><div className={s.browser}><div className={s.browserBar}><i/><i/><i/><span>realestatein.vercel.app</span></div><img src={list[0][0]} alt={list[0][1]}/></div></div>
+      <div className={s.heroVisual}><div className={s.browser}><div className={s.browserBar}><i/><i/><i/><span>realestatein.vercel.app</span></div><img src={list[0][0]} alt={list[0][1]} decoding="async"/></div></div>
     </section>
     <section className={s.stats}>{copy.stats.map(([v,l])=><div key={l}><b>{v}</b><span>{l}</span></div>)}</section>
     <section className={s.section}><div className={s.sectionHead}><span>01</span><div><h2>{copy.about}</h2><p>{copy.aboutSub}</p></div></div><div className={s.overview}>{copy.blocks.map(([t,p])=><div key={t}><h3>{t}</h3><p>{p}</p></div>)}</div></section>
     <section className={s.section}><div className={s.sectionHead}><span>02</span><div><h2>{copy.featuresTitle}</h2><p>{copy.featuresSub}</p></div></div><div className={s.featureGrid}>{copy.features.map(([t,p])=><article key={t}><div className={s.icon}><Check size={17}/></div><h3>{t}</h3><p>{p}</p></article>)}</div></section>
-    <section className={s.section}><div className={s.sectionHead}><span>03</span><div><h2>{copy.uiTitle}</h2><p>{copy.uiSub}</p></div></div><div className={s.gallery}>{list.map(([src,label],i)=><motion.figure key={src} initial={{opacity:0,y:25}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{delay:(i%2)*.05}}><div><img src={src} alt={label}/></div><figcaption><span>0{i+1}</span>{label}</figcaption></motion.figure>)}</div></section>
-    <section className={s.cta}><div><span className={s.kicker}>Realestatein</span><h2>{copy.ctaTitle}</h2><p>{copy.ctaText}</p></div><a href="https://realestatein.vercel.app/" target="_blank" rel="noreferrer">{copy.ctaButton}<ExternalLink size={17}/></a></section>
+    <section className={s.section}><div className={s.sectionHead}><span>03</span><div><h2>{copy.uiTitle}</h2><p>{copy.uiSub}</p></div></div><div className={s.gallery}>{list.map(([src,label],i)=><motion.figure key={src} initial={{opacity:0,y:25}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{delay:(i%2)*.05}}><div><img src={src} alt={label} loading="lazy" decoding="async"/></div><figcaption><span>0{i+1}</span>{label}</figcaption></motion.figure>)}</div></section>
+    <section className={s.cta}><div><span className={s.kicker}>Realestatein</span><h2>{copy.ctaTitle}</h2><p>{copy.ctaText}</p></div><a href="https://realestatein.vercel.app/" target="_blank" rel="noopener noreferrer">{copy.ctaButton}<ExternalLink size={17}/></a></section>
   </main>
 }

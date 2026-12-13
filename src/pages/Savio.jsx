@@ -191,7 +191,7 @@ export default function Savio() {
             <a
               href="https://savio-three.vercel.app/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className={s.primary}
             >
               {copy.open}
@@ -200,7 +200,7 @@ export default function Savio() {
             <a
               href="https://github.com/daniilyemshanov"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className={s.secondary}
             >
               {copy.source}
@@ -215,7 +215,7 @@ export default function Savio() {
               <i />
               <span>savio-three.vercel.app</span>
             </div>
-            <img src={list[0][0]} alt={list[0][1]} />
+            <img src={list[0][0]} alt={list[0][1]} decoding="async" />
           </div>
         </div>
       </section>
@@ -286,7 +286,7 @@ export default function Savio() {
               transition={{ delay: (i % 2) * 0.05 }}
             >
               <div>
-                <img src={src} alt={label} />
+                <img src={src} alt={label} loading="lazy" decoding="async" />
               </div>
               <figcaption>
                 <span>0{i + 1}</span>
@@ -306,7 +306,7 @@ export default function Savio() {
         <a
           href="https://savio-three.vercel.app/"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           {copy.ctaButton}
           <ExternalLink size={17} />

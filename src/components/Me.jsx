@@ -4,8 +4,10 @@ import s from './Me.module.css'
 import { useLanguage } from '../i18n/LanguageContext'
 import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '../motion'
 
-const Me = () => {
+const Me = ({ headingAs = 'h2' }) => {
     const { t } = useLanguage()
+    const HeadingTag = headingAs
+    const CardHeading = headingAs === 'h1' ? 'h2' : 'h3'
 
     return (
         <section className={s.me} id="about">
@@ -19,10 +21,10 @@ const Me = () => {
                 >
                     <span className={s.label}>{t.me.label}</span>
 
-                    <h2>
+                    <HeadingTag>
                         {t.me.name}
                         <span>{t.me.role}</span>
-                    </h2>
+                    </HeadingTag>
                 </motion.div>
 
                 <motion.div
@@ -39,7 +41,7 @@ const Me = () => {
                             variants={staggerItem}
                         >
                             <span className={s.factNum}>{fact.num}</span>
-                            <h3>{fact.title}</h3>
+                            <CardHeading>{fact.title}</CardHeading>
                             <p>{fact.text}</p>
                         </motion.article>
                     ))}

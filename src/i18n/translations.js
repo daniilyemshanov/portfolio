@@ -47,18 +47,28 @@ export const translations = {
                     title: 'UrbanKey',
                     description:
                         'A modern real-estate platform with property listings, search, administration and Telegram integration.',
+                    alt: 'UrbanKey Tashkent real-estate platform homepage preview',
                 },
                 Realestatein: {
                     type: 'REAL ESTATE WEB APP',
                     title: 'Realestatein',
                     description:
                         'A modern real-estate platform with property listings, contact forms and informative pages.',
+                    alt: 'Realestatein property web application homepage preview',
                 },
                 Savio: {
                     type: 'AI E-COMMERCE MARKETPLACE',
                     title: 'SAVIO',
                     description:
                         'A curated marketplace with a Gemini-powered AI assistant, smart product comparison and 3-language support.',
+                    alt: 'SAVIO AI e-commerce marketplace homepage preview',
+                },
+                ApexGym: {
+                    type: 'FITNESS CLUB WEB APP',
+                    title: 'APEX GYM',
+                    description:
+                        'Private fitness club website in Tashkent with RU/EN/UZ localization, training program routes, membership tiers and trial booking.',
+                    alt: 'APEX GYM Tashkent website interface — hero screen with club metrics and trial booking CTA',
                 },
             },
         },
@@ -211,15 +221,16 @@ export const translations = {
             placeholderMessage: 'I need a website for...',
             submit: 'Send request',
             submitting: 'Sending...',
-            successTitle: 'Request prepared',
+            successTitle: 'Request sent',
             successText:
-                'Thanks! Your message has been validated. For the fastest reply, reach out directly on Telegram.',
-            telegramCta: 'Open Telegram',
+                'Thanks! Your message has been sent. For the fastest reply, reach out directly on Telegram (@dleaRx).',
+            telegramCta: 'Open Telegram (@dleaRx)',
             sendAnother: 'Send another message',
             errors: {
                 name: 'Please enter your name (at least 2 characters).',
                 contact: 'Please enter a Telegram handle or email.',
                 message: 'Please describe your project (at least 10 characters).',
+                submit: 'Could not send the form right now. Please message me directly on Telegram:',
             },
             builtWith: 'Designed & built with React',
         },
@@ -290,18 +301,28 @@ export const translations = {
                     title: 'UrbanKey',
                     description:
                         'Современная платформа недвижимости с каталогом объектов, поиском, админ-панелью и интеграцией с Telegram.',
+                    alt: 'Превью главной страницы платформы недвижимости UrbanKey',
                 },
                 Realestatein: {
                     type: 'ВЕБ-ПРИЛОЖЕНИЕ НЕДВИЖИМОСТИ',
                     title: 'Realestatein',
                     description:
                         'Современная платформа недвижимости с каталогом объектов, формами обратной связи и информационными страницами.',
+                    alt: 'Превью главной страницы веб-приложения недвижимости Realestatein',
                 },
                 Savio: {
                     type: 'AI-МАРКЕТПЛЕЙС',
                     title: 'SAVIO',
                     description:
                         'Кураторский маркетплейс с AI-помощником на базе Gemini, умным сравнением товаров и поддержкой 3 языков.',
+                    alt: 'Превью главной страницы AI-маркетплейса SAVIO',
+                },
+                ApexGym: {
+                    type: 'САЙТ ФИТНЕС-КЛУБА',
+                    title: 'APEX GYM',
+                    description:
+                        'Сайт закрытого фитнес-клуба в центре Ташкента: 3 языка (RU/EN/UZ), детальные программы тренировок, тарифы и запись на пробную сессию.',
+                    alt: 'Интерфейс сайта фитнес-клуба APEX GYM в Ташкенте — первый экран со статистикой и кнопкой записи',
                 },
             },
         },
@@ -454,15 +475,16 @@ export const translations = {
             placeholderMessage: 'Мне нужен сайт для...',
             submit: 'Отправить заявку',
             submitting: 'Отправка...',
-            successTitle: 'Заявка оформлена',
+            successTitle: 'Заявка отправлена',
             successText:
-                'Спасибо! Данные проверены. Для самого быстрого ответа напишите напрямую в Telegram.',
-            telegramCta: 'Написать в Telegram',
+                'Спасибо! Сообщение успешно отправлено. Для самого быстрого ответа напишите напрямую в Telegram (@dleaRx).',
+            telegramCta: 'Написать в Telegram (@dleaRx)',
             sendAnother: 'Отправить ещё',
             errors: {
                 name: 'Введите имя (минимум 2 символа).',
                 contact: 'Укажите Telegram или email для связи.',
                 message: 'Опишите задачу (минимум 10 символов).',
+                submit: 'Не удалось отправить форму. Напишите напрямую в Telegram:',
             },
             builtWith: 'Спроектировано и создано на React',
         },

@@ -37,6 +37,7 @@
     background: var(--accent);
 }
 
+.header h1,
 .header h2 {
     display: flex;
     flex-direction: column;
@@ -49,6 +50,7 @@
     color: var(--text);
 }
 
+.header h1 span,
 .header h2 span {
     font-size: clamp(22px, 2.5vw, 30px);
     font-weight: 500;
@@ -85,6 +87,7 @@
     color: var(--accent);
 }
 
+.factCard h2,
 .factCard h3 {
     margin: 0 0 10px;
     font-size: 18px;

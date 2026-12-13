@@ -13,16 +13,18 @@ import Footer from '../components/Footer'
 const Home = () => {
     return (
         <>
-            <Build />
-            <Stack />
-            <Work />
-            <What />
-            <Me />
-            <Certificates />
-            <Process />
-            <FAQ />
-            <Connect />
-            <Footer/>
+            <main>
+                <Build />
+                <Stack />
+                <Work />
+                <What />
+                <Me />
+                <Certificates />
+                <Process />
+                <FAQ />
+                <Connect />
+            </main>
+            <Footer />
         </>
     )
 }

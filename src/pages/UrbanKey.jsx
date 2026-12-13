@@ -72,16 +72,16 @@ const UrbanKey = () => {
           <p className={s.text}>{copy.text}</p>
           <div className={s.tags}>{stack.map(x => <span key={x}>{x}</span>)}</div>
           <div className={s.actions}>
-            <a href="https://urbankeyy.vercel.app/" target="_blank" rel="noreferrer" className={s.primary}>{copy.open} <ArrowUpRight size={17}/></a>
-            <a href="https://github.com/" target="_blank" rel="noreferrer" className={s.secondary}>{copy.source}</a>
+            <a href="https://urbankeyy.vercel.app/" target="_blank" rel="noopener noreferrer" className={s.primary}>{copy.open} <ArrowUpRight size={17}/></a>
+            <a href="https://github.com/daniilyemshanov" target="_blank" rel="noopener noreferrer" className={s.secondary}>{copy.source}</a>
           </div>
         </div>
         <div className={s.heroVisual}>
           <div className={s.desktopShot}>
-            <img src={screens[0][0]} alt="UrbanKey desktop" />
+            <img src={screens[0][0]} alt="UrbanKey desktop" decoding="async" />
           </div>
           <div className={s.mobileShot}>
-            <img src={lang === 'ru' ? '/urbankey/screens/hero-mobile.png' : '/urbankey/screens/en/hero-mobile.png'} alt="UrbanKey mobile" />
+            <img src={lang === 'ru' ? '/urbankey/screens/hero-mobile.png' : '/urbankey/screens/en/hero-mobile.png'} alt="UrbanKey mobile" loading="lazy" decoding="async" />
           </div>
           <div className={s.mobileBadge}>{copy.responsive}</div>
         </div>
@@ -105,12 +105,12 @@ const UrbanKey = () => {
 
       <section className={s.section}>
         <div className={s.sectionHead}><span>03</span><div><h2>{copy.uiTitle}</h2><p>{copy.uiSub}</p></div></div>
-        <div className={s.gallery}>{screens.map(([src, key], i) => <motion.figure key={src} initial={{opacity:0,y:25}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{delay:(i%2)*.05}}><div><img src={src} alt={copy.labels[i]}/></div><figcaption><span>0{i+1}</span>{copy.labels[i]}</figcaption></motion.figure>)}</div>
+        <div className={s.gallery}>{screens.map(([src], i) => <motion.figure key={src} initial={{opacity:0,y:25}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{delay:(i%2)*.05}}><div><img src={src} alt={copy.labels[i]} loading="lazy" decoding="async"/></div><figcaption><span>0{i+1}</span>{copy.labels[i]}</figcaption></motion.figure>)}</div>
       </section>
 
       <section className={s.cta}>
         <div><span className={s.kicker}>UrbanKey</span><h2>{copy.ctaTitle}</h2><p>{copy.ctaText}</p></div>
-        <a href="https://urbankeyy.vercel.app/" target="_blank" rel="noreferrer">{copy.ctaButton} <ExternalLink size={17}/></a>
+        <a href="https://urbankeyy.vercel.app/" target="_blank" rel="noopener noreferrer">{copy.ctaButton} <ExternalLink size={17}/></a>
       </section>
     </main>
   )

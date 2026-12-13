@@ -4,7 +4,9 @@ import Footer from '../components/Footer'
 
 const Projects = () => (
     <>
-        <Work />
+        <main>
+            <Work headingAs="h1" />
+        </main>
         <Footer />
     </>
 )

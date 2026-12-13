@@ -5,8 +5,10 @@ import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '../motion'
 
 const serviceKeys = ['landing', 'business', 'webapps', 'custom']
 
-const What = () => {
+const What = ({ headingAs = 'h2' }) => {
     const { t } = useLanguage()
+    const HeadingTag = headingAs
+    const CardHeading = headingAs === 'h1' ? 'h2' : 'h3'
 
     return (
         <section className={s.what} id="services">
@@ -20,7 +22,7 @@ const What = () => {
                 >
                     <span className={s.label}>{t.what.label}</span>
 
-                    <h2>{t.what.title}</h2>
+                    <HeadingTag>{t.what.title}</HeadingTag>
                 </motion.div>
 
                 <motion.div
@@ -47,7 +49,7 @@ const What = () => {
                                     <span className={s.arrow}>↗</span>
                                 </div>
 
-                                <h3>{service.title}</h3>
+                                <CardHeading>{service.title}</CardHeading>
 
                                 <p>{service.description}</p>
 

@@ -45,6 +45,7 @@
     transform: translateY(-50%);
 }
 
+.texts h1,
 .texts h2 {
     margin: 0;
 
@@ -123,11 +124,13 @@
 
 .preview img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
 
     display: block;
 
     object-fit: cover;
+    object-position: top;
 
     border: 1px solid #2b3342;
     border-radius: 6px;
@@ -184,14 +187,15 @@
     width: 16px;
     height: 1px;
 
-    background: #39bdf8;
+    background: var(--accent);
 
     transform: translateY(-50%);
 }
 
 /* TITLE */
 
-.content h2 {
+.content h2,
+.content h3 {
     margin: 0;
 
     font-size: 28px;
@@ -248,13 +252,15 @@
 }
 
 .linkSecondary {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
+    min-height: 44px;
+    padding: 0 4px;
     width: fit-content;
-    font-size: 12px;
+    font-size: 13px;
     text-decoration: none;
-    color: #737d8f;
+    color: var(--text-secondary);
     transition: color 0.2s ease;
 }
 
@@ -263,20 +269,23 @@
 }
 
 .linkSecondary:hover {
-    color: #e1e7f1;
+    color: #eef2f8;
 }
 
 .link {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
+    min-height: 44px;
+    padding: 0 4px;
 
     width: fit-content;
 
-    font-size: 12px;
+    font-size: 13px;
+    font-weight: 500;
     text-decoration: none;
 
-    color: #e1e7f1;
+    color: #eef2f8;
 
     transition: color 0.2s ease;
 }
@@ -288,7 +297,7 @@
 }
 
 .link:hover {
-    color: #39bdf8;
+    color: var(--accent-hover);
 }
 
 .link:hover span {
@@ -329,6 +338,7 @@
         width: 88%;
     }
 
+    .texts h1,
     .texts h2 {
         font-size: 36px;
     }
@@ -351,22 +361,24 @@
     }
 
     .type {
-        font-size: 9px;
+        font-size: 11px;
     }
 
-    .content h2 {
+    .content h2,
+    .content h3 {
         font-size: 23px;
     }
 
     .content p {
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .tags span {
-        font-size: 9px;
+        font-size: 11px;
     }
 
-    .link {
-        font-size: 11px;
+    .link,
+    .linkSecondary {
+        font-size: 13px;
     }
 }

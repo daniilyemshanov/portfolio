@@ -158,8 +158,8 @@
     height: 620px;
     object-fit: cover;
     object-position: 55% center;
-    opacity: 0;
-    animation: imageReveal 1.2s 0.25s ease forwards;
+    opacity: 0.88;
+    animation: imageReveal 0.8s ease both;
     mask-image: linear-gradient(to bottom,
             black 0%,
             black 72%,
@@ -193,12 +193,12 @@
 
 @keyframes imageReveal {
     from {
-        opacity: 0;
-        transform: translateY(25px) scale(0.97);
+        opacity: 0.72;
+        transform: translateY(14px) scale(0.985);
     }
 
     to {
-        opacity: 0.82;
+        opacity: 0.88;
         transform: translateY(0) scale(1);
     }
 }

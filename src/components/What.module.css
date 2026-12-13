@@ -46,6 +46,7 @@
     background: #758cff;
 }
 
+.heading h1,
 .heading h2 {
     margin: 0;
 
@@ -166,6 +167,7 @@
    TITLE
 ========================= */
 
+.card h2,
 .card h3 {
     margin: 0 0 12px;
 
@@ -179,6 +181,7 @@
     transition: transform 0.3s ease;
 }
 
+.card:hover h2,
 .card:hover h3 {
     transform: translateX(3px);
 }
@@ -231,6 +234,7 @@
         padding: 36px 32px;
     }
 
+    .card h2,
     .card h3 {
         font-size: 18px;
     }
@@ -267,6 +271,7 @@
         font-size: 12px;
     }
 
+    .heading h1,
     .heading h2 {
         font-size: 36px;
         letter-spacing: -1.5px;
@@ -302,6 +307,7 @@
         font-size: 12px;
     }
 
+    .card h2,
     .card h3 {
         font-size: 18px;
     }

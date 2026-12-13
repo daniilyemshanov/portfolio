@@ -5,8 +5,10 @@ import Footer from '../components/Footer'
 
 const Services = () => (
     <>
-        <What />
-        <Process />
+        <main>
+            <What headingAs="h1" />
+            <Process />
+        </main>
         <Footer />
     </>
 )

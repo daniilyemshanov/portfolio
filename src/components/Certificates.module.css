@@ -36,7 +36,7 @@
     letter-spacing: 2.5px;
     text-transform: uppercase;
 
-    color: #737e94;
+    color: #9aa4b8;
 }
 
 .label svg {
@@ -62,7 +62,7 @@
     font-size: 14px;
     line-height: 1.75;
 
-    color: #7f899d;
+    color: #9aa4b8;
 }
 
 /* =========================
@@ -250,7 +250,7 @@
     font-size: 13px;
     line-height: 1.5;
 
-    color: #7f899d;
+    color: #9aa4b8;
 }
 
 .meta {
@@ -286,10 +286,10 @@
 .detail {
     margin: 0;
 
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.65;
 
-    color: #626d81;
+    color: #9aa4b8;
 }
 
 /* =========================
@@ -462,6 +462,13 @@
 /* =========================
    TABLET
 ========================= */
+
+@media (hover: none), (max-width: 800px) {
+    .zoomHint {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
 
 @media (max-width: 800px) {
     .certificates {

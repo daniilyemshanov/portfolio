@@ -6,9 +6,11 @@ import Footer from '../components/Footer'
 
 const About = () => (
     <>
-        <Me />
-        <Stack />
-        <Certificates />
+        <main>
+            <Me headingAs="h1" />
+            <Stack />
+            <Certificates />
+        </main>
         <Footer />
     </>
 )
