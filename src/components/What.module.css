@@ -34,7 +34,7 @@
     letter-spacing: 2px;
     text-transform: uppercase;
 
-    color: #8993a8;
+    color: var(--text-secondary);
 }
 
 .label::before {
@@ -43,7 +43,7 @@
     width: 15px;
     height: 1px;
 
-    background: #758cff;
+    background: var(--accent);
 }
 
 .heading h1,
@@ -55,7 +55,7 @@
     font-weight: 700;
     letter-spacing: -2px;
 
-    color: #f1f3f8;
+    color: var(--text);
 }
 
 /* =========================
@@ -68,10 +68,10 @@
 
     overflow: hidden;
 
-    border: 1px solid #2b3039;
+    border: 1px solid var(--border);
     border-radius: 21px;
 
-    background: #0b0e14;
+    background: var(--bg-elevated);
 }
 
 /* =========================
@@ -85,7 +85,7 @@
 
     padding: 42px 44px;
 
-    background: #0c0f15;
+    background: var(--bg-elevated);
 
     transition:
         background 0.3s ease,
@@ -93,15 +93,15 @@
 }
 
 .card:nth-child(odd) {
-    border-right: 1px solid #1d222b;
+    border-right: 1px solid var(--border);
 }
 
 .card:nth-child(-n + 2) {
-    border-bottom: 1px solid #1d222b;
+    border-bottom: 1px solid var(--border);
 }
 
 .card:hover {
-    background: #10141c;
+    background: var(--surface);
 }
 
 /* =========================
@@ -121,7 +121,7 @@
     font-size: 13px;
     line-height: 1;
 
-    color: #929caf;
+    color: var(--text-muted);
 
     transition: color 0.3s ease;
 }
@@ -134,12 +134,12 @@
     width: 28px;
     height: 28px;
 
-    border: 1px solid #252b35;
+    border: 1px solid var(--border);
     border-radius: 50%;
 
     font-size: 14px;
 
-    color: #707a8d;
+    color: var(--text-muted);
 
     opacity: 0;
     transform: translate(-5px, 5px);
@@ -155,12 +155,12 @@
     opacity: 1;
     transform: translate(0, 0);
 
-    color: #dce2ef;
-    border-color: #424a59;
+    color: var(--text);
+    border-color: var(--border-strong);
 }
 
 .card:hover .number {
-    color: #b9c1d2;
+    color: var(--text-secondary);
 }
 
 /* =========================
@@ -176,7 +176,7 @@
     font-weight: 600;
     letter-spacing: -0.4px;
 
-    color: #eef1f7;
+    color: var(--text);
 
     transition: transform 0.3s ease;
 }
@@ -199,7 +199,7 @@
     line-height: 1.6;
     font-weight: 400;
 
-    color: #8d97aa;
+    color: var(--text-secondary);
 }
 
 /* =========================
@@ -213,7 +213,7 @@
     font-size: 12px;
     letter-spacing: 0.4px;
 
-    color: #8f9bb3;
+    color: var(--text-muted);
 }
 
 /* =========================

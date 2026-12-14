@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { Moon, Sun } from 'lucide-react'
 import s from './Nav.module.css'
 import { useLanguage } from '../i18n/LanguageContext'
+import { useTheme } from '../theme/ThemeContext'
 import { Link, useLocation } from 'react-router-dom'
 
 const HIDE_AFTER = 80 // px scrolled before hiding is allowed
@@ -28,11 +30,24 @@ const LangSwitch = ({ className, lang, setLang }) => (
     </div>
 )
 
+const ThemeSwitch = ({ theme, toggleTheme }) => (
+    <button
+        type="button"
+        className={s.themeBtn}
+        onClick={toggleTheme}
+        aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+        title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+    >
+        {theme === 'dark' ? <Sun size={15} strokeWidth={1.75} aria-hidden="true" /> : <Moon size={15} strokeWidth={1.75} aria-hidden="true" />}
+    </button>
+)
+
 const Nav = () => {
     const [menuOpen, setMenuOpen] = useState(false)
     const [hidden, setHidden] = useState(false)
     const lastScrollY = useRef(typeof window !== 'undefined' ? window.scrollY : 0)
     const { lang, setLang, t } = useLanguage()
+    const { theme, toggleTheme } = useTheme()
     const { pathname } = useLocation()
 
     const closeMenu = () => setMenuOpen(false)
@@ -123,7 +138,10 @@ const Nav = () => {
                     </Link>
 
                     <div className={s.mobileActions}>
-                        <LangSwitch className={s.btns} lang={lang} setLang={setLang} />
+                        <div className={s.mobileControls}>
+                            <LangSwitch className={s.btns} lang={lang} setLang={setLang} />
+                            <ThemeSwitch theme={theme} toggleTheme={toggleTheme} />
+                        </div>
 
                         <Link
                             className={s.talkButton}
@@ -135,11 +153,14 @@ const Nav = () => {
                     </div>
                 </div>
 
-                <LangSwitch className={s.btns} lang={lang} setLang={setLang} />
+                <div className={s.desktopActions}>
+                    <LangSwitch className={s.btns} lang={lang} setLang={setLang} />
+                    <ThemeSwitch theme={theme} toggleTheme={toggleTheme} />
 
-                <Link className={s.talkButton} to="/contact">
-                    {t.nav.talk} <span aria-hidden="true">→</span>
-                </Link>
+                    <Link className={s.talkButton} to="/contact">
+                        {t.nav.talk} <span aria-hidden="true">→</span>
+                    </Link>
+                </div>
 
                 <button
                     className={`${s.burger} ${menuOpen ? s.active : ''}`}

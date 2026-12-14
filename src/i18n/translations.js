@@ -9,15 +9,18 @@ export const translations = {
             talk: "Let's talk",
         },
         build: {
-            badge: 'Daniil — Frontend Developer',
-            titleLine1: 'I build modern websites',
-            titleLine2: 'that actually work.',
+            kicker: 'Daniil Yemshanov · Frontend & Full-Stack',
+            titleLine1: 'Web products engineered',
+            titleLine2: 'for real business.',
             description:
-                'I design and develop modern, responsive websites for businesses, products and ideas.',
-            viewProjects: 'View Projects',
-            letsTalk: "Let's Talk",
-            freelance: 'Available for freelance',
-            techStackLabel: 'TECH STACK',
+                'React, Vite, and FastAPI interfaces — fast, structured, and built to ship.',
+            contactCta: 'Discuss a project',
+            viewProjects: 'View projects',
+            meta: [
+                { label: 'Location', value: 'Tashkent, UZ' },
+                { label: 'Focus', value: 'React · Vite · FastAPI' },
+                { label: 'Flagship', value: 'UrbanKey (urbankey.uz)', to: '/projects/urbankey' },
+            ],
         },
         stack: {
             kicker: 'Stack',
@@ -263,15 +266,18 @@ export const translations = {
             talk: 'Связаться',
         },
         build: {
-            badge: 'Даниил — Frontend-разработчик',
-            titleLine1: 'Создаю сайты,',
-            titleLine2: 'которые реально работают.',
+            kicker: 'Даниил Емшанов · Frontend & Full-Stack',
+            titleLine1: 'Веб-продукты,',
+            titleLine2: 'которые работают на бизнес.',
             description:
-                'Я проектирую и разрабатываю современные адаптивные сайты для бизнеса, продуктов и идей.',
+                'Интерфейсы и веб-приложения на React, Vite и FastAPI — без лишнего шума.',
+            contactCta: 'Обсудить проект',
             viewProjects: 'Смотреть проекты',
-            letsTalk: 'Связаться',
-            freelance: 'Открыт для фриланса',
-            techStackLabel: 'ТЕХНОЛОГИИ',
+            meta: [
+                { label: 'Локация', value: 'Ташкент, UZ' },
+                { label: 'Стек', value: 'React · Vite · FastAPI' },
+                { label: 'Ключевой кейс', value: 'UrbanKey (urbankey.uz)', to: '/projects/urbankey' },
+            ],
         },
         stack: {
             kicker: 'Стек',

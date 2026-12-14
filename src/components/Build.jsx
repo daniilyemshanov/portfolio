@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import s from './Build.module.css'
 import { useLanguage } from '../i18n/LanguageContext'
 
@@ -7,49 +8,64 @@ const Build = () => {
     return (
         <section className={s.build} id="home">
             <div className={s.block}>
-                <div className={s.texts}>
-                    <div className={s.frontend}>
-                        <span></span>
-                        {t.build.badge}
+                <div className={s.grid}>
+                    <div className={s.texts}>
+                        <p className={s.kicker}>
+                            <span className={s.kickerRule} aria-hidden="true" />
+                            {t.build.kicker}
+                        </p>
+
+                        <h1 className={lang === 'ru' ? s.ru : ''}>
+                            {t.build.titleLine1}
+                            <br />
+                            {t.build.titleLine2}
+                        </h1>
+
+                        <p className={s.description}>{t.build.description}</p>
+
+                        <div className={s.actions}>
+                            <Link to="/contact" className={s.btnPrimary}>
+                                {t.build.contactCta}
+                            </Link>
+
+                            <Link to="/projects" className={s.btnSecondary}>
+                                {t.build.viewProjects}
+                                <span aria-hidden="true">→</span>
+                            </Link>
+                        </div>
                     </div>
 
-                    <h1 className={lang === 'ru' ? s.ru : ''}>
-                        {t.build.titleLine1}
-                        <br />
-                        {t.build.titleLine2}
-                    </h1>
-
-                    <p>
-                        {t.build.description}
-                    </p>
-
-                    <div className={s.btns}>
-                        <a href="#projects" className={s.btn1}>
-                            {t.build.viewProjects}
-                        </a>
-
-                        <a href="#contact" className={s.btn2}>
-                            {t.build.letsTalk}
-                        </a>
-                    </div>
-
-                    <div className={s.frlnc}>
-                        <span></span>
-                        {t.build.freelance}
-                        <i></i>
+                    <div className={s.visual}>
+                        <div className={s.frame}>
+                            <img
+                                src="/preview (1).webp"
+                                alt="Daniil Yemshanov — Frontend Developer"
+                                width="600"
+                                height="620"
+                                decoding="async"
+                                fetchPriority="high"
+                            />
+                        </div>
                     </div>
                 </div>
 
-                <div className={s.visual}>
-                    <img
-                        src="/preview (1).webp"
-                        alt="Daniil Yemshanov — Frontend Developer"
-                        width="600"
-                        height="620"
-                        decoding="async"
-                        fetchPriority="high"
-                    />
-                </div>
+                <dl className={s.metaStrip}>
+                    {t.build.meta.map((item) => (
+                        <div className={s.metaItem} key={item.label}>
+                            <dt className={s.metaLabel}>{item.label}</dt>
+                            <dd className={s.metaValue}>
+                                {item.to ? (
+                                    <Link to={item.to} className={s.metaLink}>
+                                        {item.value}
+                                        <span aria-hidden="true">↗</span>
+                                    </Link>
+                                ) : (
+                                    item.value
+                                )}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
         </section>
     )

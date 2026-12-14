@@ -39,12 +39,15 @@
     display: block;
     width: 100%;
     height: auto;
+    transition: filter 0.25s ease;
+}
+
+:global([data-theme="light"]) .logo img {
+    filter: invert(1) brightness(0.12);
 }
 
 .logo:hover {
     transform: scale(1.025);
-    filter:
-        drop-shadow(0 0 7px rgba(124, 77, 255, 0.4)) drop-shadow(0 0 16px rgba(59, 130, 246, 0.18));
 }
 
 .links {
@@ -57,18 +60,18 @@
 
 .link {
     position: relative;
-    color: #9aa4b7;
+    color: var(--text-secondary);
     font-size: 14px;
     font-weight: 400;
     letter-spacing: 0.01em;
     text-decoration: none;
     transition:
-        color 0.4s ease,
-        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        color 0.25s ease,
+        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .link:hover {
-    color: #f1f2f6;
+    color: var(--text);
     transform: translateY(-2px);
 }
 
@@ -98,11 +101,17 @@
     color: var(--text);
 }
 
+.desktopActions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
 .btns {
     display: flex;
     align-items: center;
     gap: 4px;
-    color: #5b6375;
+    color: var(--text-muted);
     font-size: 13px;
     animation: fadeIn 0.7s ease 0.3s both;
 }
@@ -116,23 +125,46 @@
     border: none;
     outline: none;
     background: transparent;
-    color: #9aa4b7;
+    color: var(--text-secondary);
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
     transition:
-        color 0.4s ease,
-        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .btn:hover {
-    color: #f1f2f6;
+    color: var(--text);
     transform: translateY(-1px);
 }
 
 .btn[aria-pressed="true"] {
-    color: #f1f2f6;
+    color: var(--text);
     font-weight: 600;
+}
+
+.themeBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.themeBtn:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    background: var(--surface);
 }
 
 .burger {
@@ -145,23 +177,21 @@
 
     padding: 0;
 
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
 
-    background: rgba(255, 255, 255, 0.02);
+    background: transparent;
 
     cursor: pointer;
 
     transition:
-        border-color 0.4s ease,
-        background 0.4s ease,
-        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        border-color 0.25s ease,
+        background 0.25s ease;
 }
 
 .burger:hover {
-    border-color: rgba(139, 92, 246, 0.5);
-    background: rgba(139, 92, 246, 0.06);
-    transform: scale(1.04);
+    border-color: var(--border-strong);
+    background: var(--surface);
 }
 
 .burger span {
@@ -171,7 +201,7 @@
     width: 17px;
     height: 1px;
 
-    background: #eef0f6;
+    background: var(--text);
 
     transform: translateX(-50%);
 
@@ -227,8 +257,7 @@
         width: 100%;
     }
 
-    .nav>.btns,
-    .nav>.talkButton {
+    .nav>.desktopActions {
         display: none;
     }
 
@@ -260,21 +289,16 @@
 
         box-sizing: border-box;
 
-        background:
-            linear-gradient(145deg,
-                #090a12 0%,
-                #0b0916 55%,
-                #100b20 100%);
+        background: var(--bg-elevated);
 
-        border-left: 1px solid rgba(255, 255, 255, 0.06);
+        border-left: 1px solid var(--border);
 
         transform: translateX(100%);
 
         transition:
             transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 
-        box-shadow:
-            -20px 0 60px rgba(0, 0, 0, 0.35);
+        box-shadow: -20px 0 60px rgba(0, 0, 0, 0.25);
     }
 
     .links.open {
@@ -335,6 +359,12 @@
         animation: mobileActionsIn 0.6s ease 0.35s forwards;
     }
 
+    .mobileControls {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
     .mobileActions .btns {
         animation: none;
     }
@@ -359,7 +389,7 @@
         width: 100vw;
         height: 100dvh;
 
-        background: rgba(0, 0, 0, 0.45);
+        background: var(--overlay);
         backdrop-filter: blur(4px);
 
         animation: overlayIn 0.5s ease forwards;
@@ -416,7 +446,7 @@
 }
 
 .talkButton {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
@@ -424,30 +454,29 @@
     height: 42px;
     padding: 0 18px;
     box-sizing: border-box;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 999px;
-    color: #e9ebf2;
-    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    color: var(--text);
+    background: transparent;
     font-size: 14px;
+    font-weight: 500;
     text-decoration: none;
     animation: talkIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
     transition:
-        color 0.45s ease,
-        border-color 0.5s ease,
-        background 0.5s ease,
-        box-shadow 0.6s ease,
-        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .talkButton span {
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.25s ease;
 }
 
 .talkButton:hover {
     color: var(--text);
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    transform: translateY(-2px);
+    border-color: var(--text-secondary);
+    background: var(--surface);
 }
 
 .talkButton:hover span {

@@ -148,7 +148,7 @@
 }
 
 .primary {
-    color: #07090e;
+    color: var(--accent-contrast);
     font-weight: 600;
     background: var(--accent);
 }

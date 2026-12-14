@@ -4,14 +4,19 @@ import { BrowserRouter } from 'react-router-dom'
 
 import App from './App'
 import { LanguageProvider } from './i18n/LanguageContext'
+import { ThemeProvider, applyTheme, getInitialTheme } from './theme/ThemeContext'
 import './index.css'
+
+applyTheme(getInitialTheme())
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
-      <LanguageProvider>
-        <App />
-      </LanguageProvider>
+      <ThemeProvider>
+        <LanguageProvider>
+          <App />
+        </LanguageProvider>
+      </ThemeProvider>
     </BrowserRouter>
   </React.StrictMode>
 )

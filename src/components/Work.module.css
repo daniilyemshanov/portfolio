@@ -65,7 +65,7 @@
     font-size: 14px;
     line-height: 1.7;
 
-    color: #8f9bb3;
+    color: var(--text-secondary);
 }
 
 /* CARDS */
@@ -86,10 +86,10 @@
 
     overflow: hidden;
 
-    border: 1px solid #252c39;
+    border: 1px solid var(--border);
     border-radius: 13px;
 
-    background: #0d1119;
+    background: var(--bg-elevated);
 }
 
 .card.reverse {
@@ -132,7 +132,7 @@
     object-fit: cover;
     object-position: top;
 
-    border: 1px solid #2b3342;
+    border: 1px solid var(--border);
     border-radius: 6px;
 
     opacity: 0.95;
@@ -174,7 +174,7 @@
     font-weight: 400;
     letter-spacing: 2px;
 
-    color: #8f9bb3;
+    color: var(--text-secondary);
 }
 
 .type::before {
@@ -202,7 +202,7 @@
     line-height: 1.2;
     font-weight: 600;
 
-    color: #eef2f8;
+    color: var(--text);
 }
 
 /* DESCRIPTION */
@@ -215,7 +215,7 @@
     font-size: 14px;
     line-height: 1.7;
 
-    color: #8f9bb3;
+    color: var(--text-secondary);
 }
 
 /* TAGS */
@@ -231,15 +231,15 @@
 .tags span {
     padding: 7px 11px;
 
-    border: 1px solid #293241;
+    border: 1px solid var(--border);
     border-radius: 20px;
 
     font-size: 10px;
     line-height: 1;
 
-    color: #a1acbe;
+    color: var(--text-secondary);
 
-    background: #0b0f17;
+    background: var(--surface);
 }
 
 /* LINK */
@@ -269,7 +269,7 @@
 }
 
 .linkSecondary:hover {
-    color: #eef2f8;
+    color: var(--text);
 }
 
 .link {
@@ -285,7 +285,7 @@
     font-weight: 500;
     text-decoration: none;
 
-    color: #eef2f8;
+    color: var(--text);
 
     transition: color 0.2s ease;
 }

@@ -32,7 +32,7 @@
     letter-spacing: 2px;
     text-transform: uppercase;
 
-    color: #8993a8;
+    color: var(--text-secondary);
 }
 
 .label::before {
@@ -41,7 +41,7 @@
     width: 16px;
     height: 1px;
 
-    background: #758cff;
+    background: var(--accent);
 }
 
 .heading h2 {
@@ -52,7 +52,7 @@
     font-weight: 700;
     letter-spacing: -2.5px;
 
-    color: #f1f3f8;
+    color: var(--text);
 }
 
 /* =========================
@@ -102,7 +102,7 @@
     font-family: monospace;
     font-size: 12px;
 
-    color: #8993a8;
+    color: var(--text-muted);
 
     transition: color 0.25s ease;
 }
@@ -114,17 +114,17 @@
 
     height: 1px;
 
-    background: #252a33;
+    background: var(--border);
 
     transition: background 0.3s ease;
 }
 
 .step:hover .line {
-    background: #414857;
+    background: var(--border-strong);
 }
 
 .step:hover .number {
-    color: #c7cedc;
+    color: var(--text);
 }
 
 /* =========================
@@ -143,7 +143,7 @@
     font-weight: 600;
     letter-spacing: -0.3px;
 
-    color: #e8ebf2;
+    color: var(--text);
 
     transition:
         transform 0.25s ease,
@@ -156,18 +156,18 @@
     font-size: 14px;
     line-height: 1.6;
 
-    color: #8993a8;
+    color: var(--text-secondary);
 
     transition: color 0.25s ease;
 }
 
 .step:hover .content h3 {
     transform: translateX(4px);
-    color: #ffffff;
+    color: var(--text);
 }
 
 .step:hover .content p {
-    color: #a5aec0;
+    color: var(--text);
 }
 
 /* =========================
