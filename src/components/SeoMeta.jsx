@@ -99,6 +99,53 @@ const routeMeta = {
         'Связаться с Даниилом Емшановым для запуска проекта через Telegram, email, GitHub или форму заявки.',
     },
   },
+  uz: {
+    '/': {
+      title: 'Daniil Yemshanov — Frontend & Full-Stack dasturchi · Portfolio',
+      description:
+        'Daniil Yemshanov portfoliosi — React, Vite, Supabase va FastAPI asosida zamonaviy veb-ilovalar yaratish. Keyslar: UrbanKey, Realestatein, SAVIO va APEX GYM.',
+    },
+    '/projects': {
+      title: 'Loyihalar — Daniil Yemshanov · Portfolio',
+      description:
+        'Tanlangan veb-loyihalar: UrbanKey ko‘chmas mulk platformasi, Realestatein, SAVIO AI-marketpleysi va APEX GYM Toshkent.',
+    },
+    '/projects/apex-gym': {
+      title: 'APEX GYM keysi — Daniil Yemshanov · Portfolio',
+      description:
+        'Toshkentdagi APEX GYM fitnes-klubi sayti keysi: React SPA, RU/EN/UZ tillari, mashg‘ulot dasturlari, tariflar va sinov mashg‘ulotiga yozilish.',
+    },
+    '/projects/urbankey': {
+      title: 'UrbanKey keysi — Daniil Yemshanov · Portfolio',
+      description:
+        'Toshkent uchun UrbanKey ko‘chmas mulk platformasi keysi: obyektlar katalogi, xaritalar, Supabase admin-paneli va Telegram integratsiyasi.',
+    },
+    '/projects/realestatein': {
+      title: 'Realestatein keysi — Daniil Yemshanov · Portfolio',
+      description:
+        'React 19 asosidagi Realestatein ko‘chmas mulk veb-ilovasi keysi: katalog, batafsil sahifalar, xaritalar va ariza formalari.',
+    },
+    '/projects/savio': {
+      title: 'SAVIO keysi — Daniil Yemshanov · Portfolio',
+      description:
+        'SAVIO AI-marketpleysi keysi: Gemini AI yordamchisi, aqlli taqqoslash va 3 tildagi interfeys.',
+    },
+    '/services': {
+      title: 'Xizmatlar — Daniil Yemshanov · Frontend dasturchi',
+      description:
+        'Lending sahifalar, biznes saytlar, React veb-ilovalar va maxsus API integratsiyalarini tayyor holda yaratish.',
+    },
+    '/about': {
+      title: 'Men haqimda — Daniil Yemshanov · Frontend & Full-Stack dasturchi',
+      description:
+        'Dasturchi haqida: React, Vite, Python, FastAPI, PostgreSQL, IT Park University va tasdiqlangan sertifikatlar.',
+    },
+    '/contact': {
+      title: 'Aloqa — Daniil Yemshanov · Frontend dasturchi',
+      description:
+        'Loyihani boshlash uchun Daniil Yemshanov bilan Telegram, email, GitHub yoki aloqa formasi orqali bog‘laning.',
+    },
+  },
 }
 
 const setMetaTag = (attrName, attrValue, content) => {

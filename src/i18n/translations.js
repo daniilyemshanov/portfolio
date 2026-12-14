@@ -291,7 +291,7 @@ export const translations = {
                 'React Router': 'React Router',
                 Supabase: 'Supabase',
                 'REST API': 'REST API',
-                'Responsive UI': 'Адаптивный UI',
+                'Responsive UI': 'Responsive UI',
                 Git: 'Git',
             },
         },
@@ -511,6 +511,263 @@ export const translations = {
                 GitHub: 'GitHub',
             },
             githubSoon: 'Ссылка на GitHub скоро появится',
+        },
+    },
+    uz: {
+        nav: {
+            home: 'Bosh sahifa',
+            projects: 'Loyihalar',
+            services: 'Xizmatlar',
+            about: 'Men haqimda',
+            contact: 'Aloqa',
+            talk: "Bog'lanish",
+        },
+        build: {
+            kicker: 'Daniil Yemshanov · Frontend & Full-Stack',
+            titleLine1: 'Biznes uchun ishlaydigan',
+            titleLine2: 'veb-mahsulotlar.',
+            description:
+                'React, Vite va FastAPI asosidagi interfeyslar va veb-ilovalar — tez, tartibli va ortiqcha shovqinsiz.',
+            contactCta: 'Loyihani muhokama qilish',
+            viewProjects: "Loyihalarni ko'rish",
+            meta: [
+                { label: 'Joylashuv', value: 'Toshkent, UZ' },
+                { label: 'Stek', value: 'React · Vite · FastAPI' },
+                { label: 'Asosiy keys', value: 'UrbanKey (urbankey.uz)', to: '/projects/urbankey' },
+            ],
+        },
+        stack: {
+            kicker: 'Stek',
+            title: 'Texnologiyalar',
+            description:
+                'Tezkor, ishonchli va sifatli mahsulotlar yaratishda foydalanadigan vositalarim.',
+            technologies: {
+                React: 'React',
+                JavaScript: 'JavaScript',
+                'CSS Modules': 'CSS Modules',
+                'React Router': 'React Router',
+                Supabase: 'Supabase',
+                'REST API': 'REST API',
+                'Responsive UI': 'Responsive UI',
+                Git: 'Git',
+            },
+        },
+        work: {
+            kicker: 'Ishlar',
+            title: 'Tanlangan loyihalar',
+            description: 'Men loyihalagan va ishlab chiqqan loyihalar to‘plami.',
+            viewProject: "Loyihani ko'rish",
+            liveSite: 'Saytni ochish',
+            projects: {
+                UrbanKey: {
+                    type: "KO'CHMAS MULK PLATFORMASI",
+                    title: 'UrbanKey',
+                    description:
+                        "Obyektlar katalogi, qidiruv, admin-panel va Telegram integratsiyasiga ega zamonaviy ko'chmas mulk platformasi.",
+                    alt: "UrbanKey Toshkent ko'chmas mulk platformasi bosh sahifasi",
+                },
+                Realestatein: {
+                    type: "KO'CHMAS MULK VEB-ILOVASI",
+                    title: 'Realestatein',
+                    description:
+                        "Obyektlar katalogi, qayta aloqa formalari va ma'lumot sahifalariga ega zamonaviy ko'chmas mulk platformasi.",
+                    alt: "Realestatein ko'chmas mulk veb-ilovasi bosh sahifasi",
+                },
+                Savio: {
+                    type: 'AI-MARKETPLEYS',
+                    title: 'SAVIO',
+                    description:
+                        "Gemini bazasidagi AI-yordamchi, xususiyatlarni aqlli taqqoslash va 3 tilni qo'llab-quvvatlaydigan kuratorlik marketpleysi.",
+                    alt: 'SAVIO AI-marketpleysi bosh sahifasi',
+                },
+                ApexGym: {
+                    type: 'FITNES-KLUB SAYTI',
+                    title: 'APEX GYM',
+                    description:
+                        "Toshkent markazidagi yopiq fitnes-klub sayti: 3 til (RU/EN/UZ), mashg'ulot dasturlari, tariflar va sinov mashg'ulotiga yozilish.",
+                    alt: "Toshkentdagi APEX GYM fitnes-klubi sayti interfeysi — asosiy ekran",
+                },
+            },
+        },
+        what: {
+            label: 'Xizmatlar',
+            title: 'Nimalar yarata olaman',
+            services: {
+                landing: {
+                    title: 'Lending sahifalar',
+                    description:
+                        'Mahsulotlar, xizmatlar va brendlar uchun yuqori konversiyali zamonaviy sahifalar.',
+                    technologies: 'React · Moslashuvchanlik · SEO',
+                },
+                business: {
+                    title: 'Biznes saytlar',
+                    description:
+                        'Kompaniyangiz, brendingiz va maqsadlaringizga moslab yaratilgan moslashuvchan saytlar.',
+                    technologies: 'React · UI/UX · Moslashuvchanlik',
+                },
+                webapps: {
+                    title: 'Veb-ilovalar',
+                    description:
+                        'Zamonaviy funksional va toza UXga ega interaktiv veb-ilovalar.',
+                    technologies: 'React · JavaScript · Supabase',
+                },
+                custom: {
+                    title: 'Individual yechimlar',
+                    description:
+                        'Vazifalaringizga mos maxsus funksional, integratsiyalar va yechimlar.',
+                    technologies: 'React · API · Integratsiyalar',
+                },
+            },
+        },
+        me: {
+            label: 'Men haqimda',
+            name: 'Daniil',
+            role: 'Frontend & Full-Stack dasturchi',
+            description:
+                "Mahsulotlarni to'liq tayyor holatda yarataman — React va CSS Modules interfeysidan tortib FastAPI, PostgreSQL, Telegram-botlar va Playwright parserlarigacha. IT Park University (Toshkent)da Software Engineering yo'nalishida o'qiyman, IT Academy Frontend bitiruvchisiman, ingliz tili B1.",
+            viewWork: "Ishlarimni ko'rish",
+            contactMe: 'Menga yozish',
+            facts: [
+                {
+                    num: '01',
+                    title: 'Full-Stack',
+                    text: 'React, Vite, JS, CSS Modules, Supabase + Python, FastAPI, PostgreSQL, aiogram. UI dan tortib deploy va avtomatlashtirishgacha tayyor mahsulotlar.',
+                },
+                {
+                    num: '02',
+                    title: 'Tijorat prodakshen',
+                    text: "UrbanKey (urbankey.uz) — Binotel Smart CRM, analitika va Telegramga avtopostingli uch tilli (RU/EN/UZ) ko'chmas mulk platformasini yaratdim va qo'llab-quvvatlayman.",
+                },
+                {
+                    num: '03',
+                    title: "IT League 2026 · 1-o'rin",
+                    text: 'Ikki kishilik jamoada Team Lead — AI-yordamchiga ega SAVIO marketpleysi MVP sini yaratdik.',
+                },
+                {
+                    num: '04',
+                    title: 'Avtomatlashtirish va baza',
+                    text: 'Telegram-botlar va parserlar (Python, Playwright, multi-provayder LLM routing). IT Park University, IT Academy, ingliz tili B1.',
+                },
+            ],
+        },
+        certificates: {
+            label: 'Sertifikatlar',
+            title: 'Sertifikatlar',
+            description:
+                'Har bir loyihada tayanadigan tasdiqlangan ko‘nikma va bilimlarim.',
+            viewFull: "To'liq o'lchamda ko'rish",
+            items: {
+                itAcademy: {
+                    title: 'Front-end Development',
+                    issuer: 'IT-Academy, powered by IT Park',
+                    date: 'Baho: A',
+                    meta: "Front-end dasturlash kursini eng yuqori baho bilan tamomlagan.",
+                },
+                cefr: {
+                    title: 'Ingliz tili — CEFR B1',
+                    issuer: 'Bilim va malakalarni baholash agentligi',
+                    date: 'Berilgan: 2026-yil iyun · Amal qilish muddati: 2028-yil iyun',
+                    meta: "Tinglab tushunish, o'qish, yozish va gapirish bo'yicha B1 darajasi tasdiqlangan.",
+                },
+            },
+        },
+        process: {
+            label: 'Jarayon',
+            title: 'Qanday ishlayman',
+            steps: {
+                discovery: {
+                    title: "O'rganish",
+                    description:
+                        "Loyihani boshlashdan oldin g'oya, auditoriya va maqsadlarni chuqur tahlil qilaman.",
+                },
+                design: {
+                    title: 'Dizayn',
+                    description:
+                        "Vizual yo'nalish, tuzilma va qulay foydalanuvchi tajribasini yarataman.",
+                },
+                development: {
+                    title: 'Dasturlash',
+                    description:
+                        "Saytni toza, kengaytiriladigan va qo'llab-quvvatlashga qulay kod bilan yozaman.",
+                },
+                launch: {
+                    title: 'Ishga tushirish',
+                    description:
+                        'Yakuniy mahsulotni joylashtiraman, testdan o‘tkazaman va real foydalanuvchilar uchun optimallashtiraman.',
+                },
+            },
+        },
+        faq: {
+            label: 'FAQ',
+            titleLine1: 'Ko‘p beriladigan',
+            titleLine2: 'savollarga javoblar.',
+            description: 'Ish jarayoni va yaratadigan loyihalarim haqida asosiy savollar.',
+            items: [
+                { question: 'Qaysi texnologiyalardan foydalanasiz?', answer: 'Asosan React, JavaScript, CSS, React Router, Supabase, REST API va moslashuvchan interfeys texnologiyalari bilan ishlayman.' },
+                { question: 'Saytlarni noldan yaratasizmi?', answer: "Ha. Loyihani boshlang'ich g'oya va tuzilmadan tortib dasturlash, qurilmalarga moslashtirish va ishga tushirishgacha olib boraman." },
+                { question: "Siz bilan qanday bog'lanish mumkin?", answer: "Telegram, email yoki saytdagi aloqa formasi orqali bog'lanishingiz mumkin." },
+                { question: "Ishga tushirilgandan keyin qo'llab-quvvatlaysizmi?", answer: "Ha. Ishga tushirilgandan so'ng tuzatishlar, yaxshilashlar, integratsiyalar va keyingi rivojlantirishda yordam beraman." },
+                { question: 'Mijozlar bilan masofaviy ishlaysizmi?', answer: "Ha. Masofadan ishlayman va loyiha davomida onlayn aloqada bo'laman." },
+                { question: 'Faqat frontend qismini buyurtma qilish mumkinmi?', answer: "Ha. Faqat frontend — moslashuvchan sahifalash, interaktivlik va API integratsiyasi bo'yicha ham ishlay olaman." },
+                { question: 'Mavjud saytni yaxshilash mumkinmi?', answer: "Ha. Mavjud sayt dizaynini yangilash, kodini tartibga solish va yangi funksiyalar qo'shishim mumkin." },
+            ],
+        },
+        connect: {
+            label: 'Aloqa',
+            titleLine1: "Loyiha g'oyangiz bormi?",
+            titleLine2: 'Keling, kuchli mahsulot yaratamiz.',
+            description:
+                "Quyidagi kanallardan biri orqali yozing yoki loyihangiz haqida so'zlab bering.",
+            channels: {
+                Telegram: 'Telegram',
+                Email: 'Email',
+                GitHub: 'GitHub',
+            },
+            githubSoon: "GitHub havolasi tez orada qo'shiladi",
+            formNumber: '01 / LOYIHA BOSHLASH',
+            formTitleLine1: 'Loyihangiz haqida',
+            formTitleLine2: 'yozing.',
+            formDescription:
+                "Boshlash uchun bir nechta tafsilot kifoya. Nima rejalashtirganingizni yozing — keyingi qadamlar bo'yicha aloqaga chiqaman.",
+            available: 'Yangi loyihalar uchun ochiqman',
+            labelName: 'Ismingiz',
+            placeholderName: 'Daniil',
+            labelContact: 'Telegram yoki email',
+            placeholderContact: '@username yoki email',
+            labelMessage: 'Loyiha haqida yozing',
+            placeholderMessage: 'Menga ... uchun sayt kerak',
+            submit: "So'rov yuborish",
+            submitting: 'Yuborilmoqda...',
+            successTitle: "So'rov yuborildi",
+            successText:
+                "Rahmat! Xabaringiz muvaffaqiyatli yuborildi. Eng tezkor javob uchun to'g'ridan-to'g'ri Telegram (@dleaRx) orqali yozing.",
+            telegramCta: 'Telegramga yozish (@dleaRx)',
+            sendAnother: 'Yana xabar yuborish',
+            errors: {
+                name: 'Ismingizni kiriting (kamida 2 ta belgi).',
+                contact: "Bog'lanish uchun Telegram yoki email kiriting.",
+                message: 'Vazifani qisqacha tasvirlang (kamida 10 ta belgi).',
+                submit: "Formani yuborib bo'lmadi. To'g'ridan-to'g'ri Telegramga yozing:",
+            },
+            builtWith: 'React asosida loyihalangan va yaratilgan',
+        },
+        footer: {
+            role: 'Frontend dasturchi',
+            description:
+                'Toza interfeys va real funksionalga ega zamonaviy veb-mahsulotlarni loyihalayman va yarataman.',
+            nav: {
+                home: 'Bosh sahifa',
+                projects: 'Loyihalar',
+                services: 'Xizmatlar',
+                about: 'Men haqimda',
+                contact: 'Aloqa',
+            },
+            socials: {
+                Telegram: 'Telegram',
+                Email: 'Email',
+                GitHub: 'GitHub',
+            },
+            githubSoon: "GitHub havolasi tez orada qo'shiladi",
         },
     },
 }

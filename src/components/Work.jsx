@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import s from './Work.module.css'
 import { useLanguage } from '../i18n/LanguageContext'
+import { useTheme } from '../theme/ThemeContext'
 import { fadeUp, fadeUpSoft, viewportOnce } from '../motion'
 
 const projectMeta = [
@@ -9,18 +10,34 @@ const projectMeta = [
         key: 'UrbanKey',
         tags: ['React', 'Supabase', 'AI', 'Telegram Bot'],
         image: {
-            ru: '/urbankey/screens/hero-desktop.webp',
-            en: '/urbankey/screens/en/hero-desktop.webp',
+            dark: {
+                ru: '/screens/urbankey-dark-ru.webp',
+                uz: '/screens/urbankey-dark-uz.webp',
+                en: '/screens/urbankey-dark-en.webp',
+            },
+            light: {
+                ru: '/screens/urbankey-light-ru.webp',
+                uz: '/screens/urbankey-light-uz.webp',
+                en: '/screens/urbankey-light-en.webp',
+            },
         },
         link: '/projects/urbankey',
-        externalLink: 'https://urbankeyy.vercel.app/',
+        externalLink: 'https://urbankey.uz/',
     },
     {
         key: 'Realestatein',
         tags: ['React', 'JavaScript', 'Supabase', 'CSS Modules'],
         image: {
-            ru: '/realestatein/screens/ru/home.webp',
-            en: '/realestatein/screens/en/home.webp',
+            dark: {
+                ru: '/screens/realestatein-dark-ru.webp',
+                uz: '/screens/realestatein-dark-uz.webp',
+                en: '/screens/realestatein-dark-en.webp',
+            },
+            light: {
+                ru: '/screens/realestatein-light-ru.webp',
+                uz: '/screens/realestatein-light-uz.webp',
+                en: '/screens/realestatein-light-en.webp',
+            },
         },
         link: '/projects/realestatein',
         externalLink: 'https://realestatein.vercel.app/',
@@ -29,8 +46,16 @@ const projectMeta = [
         key: 'Savio',
         tags: ['React', 'Gemini AI', 'Supabase', 'Tailwind CSS'],
         image: {
-            ru: '/savio/screens/ru/hero.webp',
-            en: '/savio/screens/en/hero.webp',
+            dark: {
+                ru: '/screens/savio-dark-ru.webp',
+                uz: '/screens/savio-dark-uz.webp',
+                en: '/screens/savio-dark-en.webp',
+            },
+            light: {
+                ru: '/screens/savio-light-ru.webp',
+                uz: '/screens/savio-light-uz.webp',
+                en: '/screens/savio-light-en.webp',
+            },
         },
         link: '/projects/savio',
         externalLink: 'https://savio-three.vercel.app/',
@@ -39,13 +64,20 @@ const projectMeta = [
         key: 'ApexGym',
         tags: ['React', 'Vite', 'React Router', 'CSS Modules', 'i18n'],
         image: {
-            ru: '/apex-gym/screens/hero-desktop-ru.webp',
-            en: '/apex-gym/screens/hero-desktop-en.webp',
+            ru: '/screens/apex-gym-ru.webp',
+            uz: '/screens/apex-gym-uz.webp',
+            en: '/screens/apex-gym-en.webp',
         },
         link: '/projects/apex-gym',
         externalLink: 'https://apex-gym-tashkent.vercel.app/',
     },
 ]
+
+const resolveProjectImage = (image, lang, theme) => {
+    if (typeof image === 'string') return image
+    const byTheme = image[theme] || image.dark || image
+    return byTheme[lang] || byTheme.en || byTheme.ru
+}
 
 const WorkCard = ({
     project,
@@ -53,6 +85,7 @@ const WorkCard = ({
     viewProjectLabel,
     liveSiteLabel,
     lang,
+    theme,
     reverse,
     cardHeadingAs = 'h3',
 }) => {
@@ -69,7 +102,7 @@ const WorkCard = ({
         >
             <div className={s.preview}>
                 <img
-                    src={typeof project.image === 'string' ? project.image : (project.image[lang] || project.image.en)}
+                    src={resolveProjectImage(project.image, lang, theme)}
                     alt={info.alt || `${info.title} interface preview`}
                     width="1024"
                     height="640"
@@ -122,6 +155,7 @@ const WorkCard = ({
 
 const Work = ({ headingAs = 'h2' }) => {
     const { lang, t } = useLanguage()
+    const { theme } = useTheme()
 
     const work = t?.work
 
@@ -170,6 +204,7 @@ const Work = ({ headingAs = 'h2' }) => {
                                 viewProjectLabel={work.viewProject}
                                 liveSiteLabel={work.liveSite}
                                 lang={lang}
+                                theme={theme}
                                 reverse={index % 2 !== 0}
                                 cardHeadingAs={cardHeadingAs}
                             />

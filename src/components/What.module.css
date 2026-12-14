@@ -296,7 +296,7 @@
     }
 
     .card:not(:last-child) {
-        border-bottom: 1px solid #1d222b;
+        border-bottom: 1px solid var(--border-subtle);
     }
 
     .cardTop {

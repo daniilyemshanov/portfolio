@@ -13,19 +13,28 @@ const LangSwitch = ({ className, lang, setLang }) => (
         <button
             type="button"
             className={s.btn}
-            aria-pressed={lang === 'en'}
-            onClick={() => setLang('en')}
+            aria-pressed={lang === 'ru'}
+            onClick={() => setLang('ru')}
         >
-            EN
+            RU
         </button>
         <span aria-hidden="true">/</span>
         <button
             type="button"
             className={s.btn}
-            aria-pressed={lang === 'ru'}
-            onClick={() => setLang('ru')}
+            aria-pressed={lang === 'uz'}
+            onClick={() => setLang('uz')}
         >
-            RU
+            UZ
+        </button>
+        <span aria-hidden="true">/</span>
+        <button
+            type="button"
+            className={s.btn}
+            aria-pressed={lang === 'en'}
+            onClick={() => setLang('en')}
+        >
+            EN
         </button>
     </div>
 )

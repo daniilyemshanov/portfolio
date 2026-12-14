@@ -21,7 +21,7 @@ const FAQ = () => {
                     {t.faq.items.map((item, index) => {
                         const isOpen = open === index
                         return (
-                            <motion.div key={item.question} className={`${s.item} ${isOpen ? s.active : ''}`} variants={staggerItem}>
+                            <motion.div key={index} className={`${s.item} ${isOpen ? s.active : ''}`} variants={staggerItem}>
                                 <button className={s.question} onClick={() => setOpen(isOpen ? -1 : index)} aria-expanded={isOpen}>
                                     <span className={s.number}>{String(index + 1).padStart(2, '0')}</span>
                                     <span>{item.question}</span>

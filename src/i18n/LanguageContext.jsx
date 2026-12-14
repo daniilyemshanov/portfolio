@@ -9,10 +9,12 @@ const getInitialLang = () => {
     if (typeof window === 'undefined') return 'en'
 
     const saved = window.localStorage.getItem(STORAGE_KEY)
-    if (saved === 'en' || saved === 'ru') return saved
+    if (saved === 'en' || saved === 'ru' || saved === 'uz') return saved
 
-    const browserLang = window.navigator.language || ''
-    return browserLang.toLowerCase().startsWith('ru') ? 'ru' : 'en'
+    const browserLang = (window.navigator.language || '').toLowerCase()
+    if (browserLang.startsWith('ru')) return 'ru'
+    if (browserLang.startsWith('uz')) return 'uz'
+    return 'en'
 }
 
 export const LanguageProvider = ({ children }) => {
@@ -26,8 +28,8 @@ export const LanguageProvider = ({ children }) => {
     const value = {
         lang,
         setLang,
-        toggleLang: () => setLang((prev) => (prev === 'en' ? 'ru' : 'en')),
-        t: translations[lang],
+        toggleLang: () => setLang((prev) => (prev === 'ru' ? 'uz' : prev === 'uz' ? 'en' : 'ru')),
+        t: translations[lang] || translations.en,
     }
 
     return (
