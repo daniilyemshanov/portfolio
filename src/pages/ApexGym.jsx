@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, Check, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
+import Footer from '../components/Footer'
 import s from './ApexGym.module.css'
 
 const screensByLang = {
@@ -13,17 +14,17 @@ const screensByLang = {
       'Главный экран сайта фитнес-клуба APEX GYM в Ташкенте на русском языке с ключевыми метриками и кнопкой записи на пробную тренировку',
     ],
     [
-      '/apex-gym/screens/rates.webp',
+      '/screens/apex-gym-rates-ru.webp',
       'Тарифы и форматы членства (/rates)',
       'Страница тарифов APEX GYM с планами Base, Performance и Elite и разовыми абонементами',
     ],
     [
-      '/apex-gym/screens/coaches.webp',
+      '/screens/apex-gym-coaches-ru.webp',
       'Команда тренеров клуба',
       'Секция с четырьмя тренерами APEX GYM, их специализацией и лимитом до 25 подопечных',
     ],
     [
-      '/apex-gym/screens/hero-mobile.webp',
+      '/screens/apex-gym-mobile-ru.webp',
       'Мобильная версия (390×844)',
       'Адаптивный первый экран APEX GYM на мобильном экране 390×844 с переключателем языков и меню',
     ],
@@ -35,17 +36,17 @@ const screensByLang = {
       "Toshkentdagi APEX GYM fitnes-klubi saytining o'zbek tilidagi asosiy ekrani — klub ko'rsatkichlari va sinov mashg'ulotiga yozilish tugmasi",
     ],
     [
-      '/apex-gym/screens/rates.webp',
+      '/screens/apex-gym-rates-uz.webp',
       "Tariflar va a'zolik formatlari (/rates)",
       "Base, Performance va Elite rejalari hamda bir martalik abonementlarni taqqoslaydigan APEX GYM tariflar sahifasi",
     ],
     [
-      '/apex-gym/screens/coaches.webp',
+      '/screens/apex-gym-coaches-uz.webp',
       'Klub murabbiylari jamoasi',
       "APEX GYM ning to'rt nafar murabbiyi, ularning ixtisosligi va 25 mijozgacha bo'lgan limiti",
     ],
     [
-      '/apex-gym/screens/hero-mobile.webp',
+      '/screens/apex-gym-mobile-uz.webp',
       'Mobil versiya (390×844)',
       "Til almashtirgich va menyuga ega 390×844 o'lchamdagi moslashuvchan APEX GYM mobil bosh ekrani",
     ],
@@ -57,17 +58,17 @@ const screensByLang = {
       'English homepage hero of APEX GYM Tashkent with navigation, trial CTA and club metrics',
     ],
     [
-      '/apex-gym/screens/rates.webp',
+      '/screens/apex-gym-rates-en.webp',
       'Membership Plans & Rates (/rates)',
       'APEX GYM membership tiers comparing Base, Performance and Elite monthly plans',
     ],
     [
-      '/apex-gym/screens/coaches.webp',
+      '/screens/apex-gym-coaches-en.webp',
       'Coaching Team Roster',
       'Four-column coach grid highlighting each trainer specialty and 25-client cap',
     ],
     [
-      '/apex-gym/screens/hero-mobile.webp',
+      '/screens/apex-gym-mobile-en.webp',
       'Mobile Viewport (390×844)',
       'Responsive mobile hero layout of APEX GYM at 390×844 with language toggle and menu trigger',
     ],
@@ -283,6 +284,7 @@ export default function ApexGym() {
   const copy = copyByLang[lang] || copyByLang.en
 
   return (
+    <>
     <main className={s.page}>
       <section className={s.hero}>
         <div className={s.heroCopy}>
@@ -333,7 +335,7 @@ export default function ApexGym() {
           </div>
           <div className={s.mobileShot}>
             <img
-              src="/apex-gym/screens/hero-mobile.webp"
+              src={`/screens/apex-gym-mobile-${lang === 'ru' || lang === 'uz' ? lang : 'en'}.webp`}
               alt={screens[3][2]}
               width="390"
               height="844"
@@ -408,7 +410,7 @@ export default function ApexGym() {
               className={i === 3 ? s.mobileFigure : undefined}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
+              viewport={{ once: true, amount: 0.02 }}
               transition={{ delay: (i % 2) * 0.05 }}
             >
               <div>
@@ -446,5 +448,7 @@ export default function ApexGym() {
         </a>
       </section>
     </main>
+    <Footer />
+    </>
   )
 }

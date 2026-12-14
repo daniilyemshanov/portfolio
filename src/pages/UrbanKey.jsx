@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import { useTheme } from '../theme/ThemeContext'
+import Footer from '../components/Footer'
 import s from './UrbanKey.module.css'
 
 const getScreens = (lang, theme) => {
@@ -11,33 +12,33 @@ const getScreens = (lang, theme) => {
   if (lang === 'ru') {
     return [
       [`/screens/urbankey-${mode}-ru.webp`, 'Главная'],
-      ['/urbankey/screens/1.png', 'Каталог недвижимости'],
-      ['/urbankey/screens/4.png', 'Страница жилого объекта'],
-      ['/urbankey/screens/5.png', 'Коммерческий объект'],
-      ['/urbankey/screens/6.png', 'Компания'],
-      ['/urbankey/screens/7.png', 'Сервисы'],
-      ['/urbankey/screens/8.png', 'Контакты'],
+      ['/screens/urbankey-catalog-ru.webp', 'Каталог недвижимости'],
+      ['/screens/urbankey-property-ru.webp', 'Страница жилого объекта'],
+      ['/screens/urbankey-commercial-ru.webp', 'Коммерческий объект'],
+      ['/screens/urbankey-company-ru.webp', 'Компания'],
+      ['/screens/urbankey-services-ru.webp', 'Сервисы'],
+      ['/screens/urbankey-contact-ru.webp', 'Контакты'],
     ]
   }
   if (lang === 'uz') {
     return [
       [`/screens/urbankey-${mode}-uz.webp`, 'Bosh sahifa'],
-      ['/urbankey/screens/en/1.png', "Ko'chmas mulk katalogi"],
-      ['/urbankey/screens/en/4.png', 'Turar-joy obyekti'],
-      ['/urbankey/screens/en/5.png', 'Tijorat obyekti'],
-      ['/urbankey/screens/en/6.png', 'Kompaniya'],
-      ['/urbankey/screens/en/7.png', 'Xizmatlar'],
-      ['/urbankey/screens/en/8.png', 'Aloqa'],
+      ['/screens/urbankey-catalog-uz.webp', "Ko'chmas mulk katalogi"],
+      ['/screens/urbankey-property-uz.webp', 'Turar-joy obyekti'],
+      ['/screens/urbankey-commercial-uz.webp', 'Tijorat obyekti'],
+      ['/screens/urbankey-company-uz.webp', 'Kompaniya'],
+      ['/screens/urbankey-services-uz.webp', 'Xizmatlar'],
+      ['/screens/urbankey-contact-uz.webp', 'Aloqa'],
     ]
   }
   return [
     [`/screens/urbankey-${mode}-en.webp`, 'Home'],
-    ['/urbankey/screens/en/1.png', 'Property catalog'],
-    ['/urbankey/screens/en/4.png', 'Residential property'],
-    ['/urbankey/screens/en/5.png', 'Commercial property'],
-    ['/urbankey/screens/en/6.png', 'Company'],
-    ['/urbankey/screens/en/7.png', 'Services'],
-    ['/urbankey/screens/en/8.png', 'Contact'],
+    ['/screens/urbankey-catalog-en.webp', 'Property catalog'],
+    ['/screens/urbankey-property-en.webp', 'Residential property'],
+    ['/screens/urbankey-commercial-en.webp', 'Commercial property'],
+    ['/screens/urbankey-company-en.webp', 'Company'],
+    ['/screens/urbankey-services-en.webp', 'Services'],
+    ['/screens/urbankey-contact-en.webp', 'Contact'],
   ]
 }
 
@@ -149,6 +150,7 @@ const UrbanKey = () => {
   const copy = copyByLang[lang] || copyByLang.en
 
   return (
+    <>
     <main className={s.page}>
       <section className={s.hero}>
         <div className={s.heroCopy}>
@@ -173,7 +175,7 @@ const UrbanKey = () => {
           </div>
           <div className={s.mobileShot}>
             <img
-              src={lang === 'ru' ? '/urbankey/screens/hero-mobile.png' : '/urbankey/screens/en/hero-mobile.png'}
+              src={`/screens/urbankey-mobile-${lang === 'ru' || lang === 'uz' ? lang : 'en'}.webp`}
               alt="UrbanKey mobile"
               loading="lazy"
               decoding="async"
@@ -209,7 +211,7 @@ const UrbanKey = () => {
               key={`${src}-${label}`}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
+              viewport={{ once: true, amount: 0.02 }}
               transition={{ delay: (i % 2) * 0.05 }}
             >
               <div><img src={src} alt={label} loading="lazy" decoding="async" /></div>
@@ -226,6 +228,8 @@ const UrbanKey = () => {
         </a>
       </section>
     </main>
+    <Footer />
+    </>
   )
 }
 

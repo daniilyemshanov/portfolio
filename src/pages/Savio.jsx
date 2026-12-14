@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import { useTheme } from '../theme/ThemeContext'
+import Footer from '../components/Footer'
 import s from './Savio.module.css'
 
 const getScreens = (lang, theme) => {
@@ -11,30 +12,30 @@ const getScreens = (lang, theme) => {
   if (lang === 'ru') {
     return [
       [`/screens/savio-${mode}-ru.webp`, 'Главная страница'],
-      ['/savio/screens/ru/catalog.png', 'Каталог и фильтрация'],
-      ['/savio/screens/ru/product.png', 'Карточка товара'],
-      ['/savio/screens/ru/compare.png', 'Умное сравнение'],
-      ['/savio/screens/ru/about.png', 'О платформе'],
-      ['/savio/screens/ru/support.png', 'Поддержка и FAQ'],
+      ['/screens/savio-catalog-ru.webp', 'Каталог и фильтрация'],
+      ['/screens/savio-product-ru.webp', 'Карточка товара'],
+      ['/screens/savio-compare-ru.webp', 'Умное сравнение'],
+      ['/screens/savio-about-ru.webp', 'О платформе'],
+      ['/screens/savio-support-ru.webp', 'Поддержка и FAQ'],
     ]
   }
   if (lang === 'uz') {
     return [
       [`/screens/savio-${mode}-uz.webp`, 'Bosh sahifa'],
-      ['/savio/screens/en/catalog.png', 'Katalog va filtrlar'],
-      ['/savio/screens/en/product.png', 'Mahsulot kartochkasi'],
-      ['/savio/screens/en/compare.png', 'Aqlli taqqoslash'],
-      ['/savio/screens/en/about.png', 'Platforma haqida'],
-      ['/savio/screens/en/support.png', 'Yordam va FAQ'],
+      ['/screens/savio-catalog-uz.webp', 'Katalog va filtrlar'],
+      ['/screens/savio-product-uz.webp', 'Mahsulot kartochkasi'],
+      ['/screens/savio-compare-uz.webp', 'Aqlli taqqoslash'],
+      ['/screens/savio-about-uz.webp', 'Platforma haqida'],
+      ['/screens/savio-support-uz.webp', 'Yordam va FAQ'],
     ]
   }
   return [
     [`/screens/savio-${mode}-en.webp`, 'Homepage'],
-    ['/savio/screens/en/catalog.png', 'Catalog & Filters'],
-    ['/savio/screens/en/product.png', 'Product Details'],
-    ['/savio/screens/en/compare.png', 'Smart Comparison'],
-    ['/savio/screens/en/about.png', 'About Platform'],
-    ['/savio/screens/en/support.png', 'Support & FAQ'],
+    ['/screens/savio-catalog-en.webp', 'Catalog & Filters'],
+    ['/screens/savio-product-en.webp', 'Product Details'],
+    ['/screens/savio-compare-en.webp', 'Smart Comparison'],
+    ['/screens/savio-about-en.webp', 'About Platform'],
+    ['/screens/savio-support-en.webp', 'Support & FAQ'],
   ]
 }
 
@@ -248,6 +249,7 @@ export default function Savio() {
   const list = getScreens(lang, theme)
 
   return (
+    <>
     <main className={s.page}>
       <section className={s.hero}>
         <div className={s.heroCopy}>
@@ -360,7 +362,7 @@ export default function Savio() {
               key={`${src}-${label}`}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
+              viewport={{ once: true, amount: 0.02 }}
               transition={{ delay: (i % 2) * 0.05 }}
             >
               <div>
@@ -391,5 +393,7 @@ export default function Savio() {
         </a>
       </section>
     </main>
+    <Footer />
+    </>
   )
 }

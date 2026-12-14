@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import { useTheme } from '../theme/ThemeContext'
+import Footer from '../components/Footer'
 import s from './Realestatein.module.css'
 
 const getScreens = (lang, theme) => {
@@ -11,27 +12,27 @@ const getScreens = (lang, theme) => {
   if (lang === 'ru') {
     return [
       [`/screens/realestatein-${mode}-ru.webp`, 'Главная'],
-      ['/realestatein/screens/ru/catalog.png', 'Каталог недвижимости'],
-      ['/realestatein/screens/ru/property.png', 'Детали объекта'],
-      ['/realestatein/screens/ru/services.png', 'Услуги'],
-      ['/realestatein/screens/ru/contact.png', 'Контакты'],
+      ['/screens/realestatein-catalog-ru.webp', 'Каталог недвижимости'],
+      ['/screens/realestatein-property-ru.webp', 'Детали объекта'],
+      ['/screens/realestatein-services-ru.webp', 'Услуги'],
+      ['/screens/realestatein-contact-ru.webp', 'Контакты'],
     ]
   }
   if (lang === 'uz') {
     return [
       [`/screens/realestatein-${mode}-uz.webp`, 'Bosh sahifa'],
-      ['/realestatein/screens/en/catalog.png', 'Obyektlar katalogi'],
-      ['/realestatein/screens/en/property.png', 'Obyekt tafsilotlari'],
-      ['/realestatein/screens/en/services.png', 'Xizmatlar'],
-      ['/realestatein/screens/en/contact.png', 'Aloqa'],
+      ['/screens/realestatein-catalog-uz.webp', 'Obyektlar katalogi'],
+      ['/screens/realestatein-property-uz.webp', 'Obyekt tafsilotlari'],
+      ['/screens/realestatein-services-uz.webp', 'Xizmatlar'],
+      ['/screens/realestatein-contact-uz.webp', 'Aloqa'],
     ]
   }
   return [
     [`/screens/realestatein-${mode}-en.webp`, 'Homepage'],
-    ['/realestatein/screens/en/catalog.png', 'Property catalog'],
-    ['/realestatein/screens/en/property.png', 'Property details'],
-    ['/realestatein/screens/en/services.png', 'Services'],
-    ['/realestatein/screens/en/contact.png', 'Contact'],
+    ['/screens/realestatein-catalog-en.webp', 'Property catalog'],
+    ['/screens/realestatein-property-en.webp', 'Property details'],
+    ['/screens/realestatein-services-en.webp', 'Services'],
+    ['/screens/realestatein-contact-en.webp', 'Contact'],
   ]
 }
 
@@ -140,6 +141,7 @@ export default function Realestatein() {
   const list = getScreens(lang, theme)
 
   return (
+    <>
     <main className={s.page}>
       <section className={s.hero}>
         <div className={s.heroCopy}>
@@ -190,7 +192,7 @@ export default function Realestatein() {
               key={`${src}-${label}`}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
+              viewport={{ once: true, amount: 0.02 }}
               transition={{ delay: (i % 2) * 0.05 }}
             >
               <div><img src={src} alt={label} loading="lazy" decoding="async" /></div>
@@ -207,5 +209,7 @@ export default function Realestatein() {
         </a>
       </section>
     </main>
+    <Footer />
+    </>
   )
 }
