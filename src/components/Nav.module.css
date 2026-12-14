@@ -18,8 +18,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 90%;
-    max-width: var(--container);
+    gap: 24px;
+    width: min(92%, var(--container));
     height: 78px;
     margin: 0 auto;
 }
@@ -27,6 +27,7 @@
 .logo {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     width: 100px;
     text-decoration: none;
     animation: logoIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -53,9 +54,9 @@
 .links {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 407px;
-    height: 24px;
+    justify-content: center;
+    gap: clamp(18px, 2.2vw, 28px);
+    min-width: 0;
 }
 
 .link {
@@ -65,6 +66,7 @@
     font-weight: 400;
     letter-spacing: 0.01em;
     text-decoration: none;
+    white-space: nowrap;
     transition:
         color 0.25s ease,
         transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -104,7 +106,8 @@
 .desktopActions {
     display: flex;
     align-items: center;
-    gap: 14px;
+    flex-shrink: 0;
+    gap: 12px;
 }
 
 .btns {
@@ -236,17 +239,30 @@
     display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
     .nav {
-        padding: 0 24px;
+        gap: 16px;
     }
 
     .links {
-        width: 350px;
+        gap: 16px;
+    }
+
+    .desktopActions {
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 0 6px;
+    }
+
+    .talkButton {
+        min-width: auto;
+        padding: 0 14px;
     }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
     .hidden {
         top: 0;
     }
@@ -461,6 +477,7 @@
     font-size: 14px;
     font-weight: 500;
     text-decoration: none;
+    white-space: nowrap;
     animation: talkIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
     transition:
         color 0.2s ease,

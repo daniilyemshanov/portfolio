@@ -135,6 +135,20 @@
     background: var(--surface);
 }
 
+:global([data-theme="light"]) .channel:not(.telegram) {
+    color: #111111;
+    font-weight: 500;
+    border-color: rgba(17, 17, 17, 0.28);
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(17, 17, 17, 0.06);
+}
+
+:global([data-theme="light"]) .channel:not(.telegram):hover {
+    color: #000000;
+    border-color: rgba(17, 17, 17, 0.45);
+    background: var(--surface);
+}
+
 .arrow {
     transition: transform 0.3s ease;
 }
