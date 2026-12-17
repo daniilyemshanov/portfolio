@@ -163,7 +163,7 @@ export default function Realestatein() {
         <div className={s.heroVisual}>
           <div className={s.browser}>
             <div className={s.browserBar}><i /><i /><i /><span>realestatein.vercel.app</span></div>
-            <img src={list[0][0]} alt={list[0][1]} decoding="async" />
+            <img src={list[0][0]} alt={list[0][1]} width="1024" height="640" decoding="async" fetchPriority="high" />
           </div>
         </div>
       </section>
@@ -195,7 +195,7 @@ export default function Realestatein() {
               viewport={{ once: true, amount: 0.02 }}
               transition={{ delay: (i % 2) * 0.05 }}
             >
-              <div><img src={src} alt={label} loading="lazy" decoding="async" /></div>
+              <div><img src={src} alt={label} width="1024" height="640" loading="lazy" decoding="async" /></div>
               <figcaption><span>0{i + 1}</span>{label}</figcaption>
             </motion.figure>
           ))}

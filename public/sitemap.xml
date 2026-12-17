@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://daniil-yemshanov.vercel.app/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://yemshanov.dev/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://daniil-yemshanov.vercel.app/projects</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://yemshanov.dev/projects</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://daniil-yemshanov.vercel.app/projects/apex-gym</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://yemshanov.dev/projects/apex-gym</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://daniil-yemshanov.vercel.app/projects/urbankey</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://yemshanov.dev/projects/urbankey</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://daniil-yemshanov.vercel.app/projects/savio</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://yemshanov.dev/projects/savio</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://daniil-yemshanov.vercel.app/projects/realestatein</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://yemshanov.dev/projects/realestatein</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://daniil-yemshanov.vercel.app/services</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://yemshanov.dev/services</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daniil-yemshanov.vercel.app/about</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://yemshanov.dev/about</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://daniil-yemshanov.vercel.app/contact</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://yemshanov.dev/contact</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

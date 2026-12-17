@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 
-const DEFAULT_ORIGIN = 'https://daniil-yemshanov.vercel.app'
+const DEFAULT_ORIGIN = 'https://yemshanov.dev'
 
 const routeMeta = {
   en: {
@@ -173,7 +173,7 @@ export default function SeoMeta() {
     setMetaTag('property', 'og:title', meta.title)
     setMetaTag('property', 'og:description', meta.description)
     setMetaTag('property', 'og:url', canonicalUrl)
-    setMetaTag('property', 'og:locale', lang === 'ru' ? 'ru_RU' : 'en_US')
+    setMetaTag('property', 'og:locale', lang === 'ru' ? 'ru_RU' : lang === 'uz' ? 'uz_UZ' : 'en_US')
     setMetaTag('name', 'twitter:title', meta.title)
     setMetaTag('name', 'twitter:description', meta.description)
 

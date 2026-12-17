@@ -295,7 +295,14 @@ export default function Savio() {
               <i />
               <span>savio-three.vercel.app</span>
             </div>
-            <img src={list[0][0]} alt={list[0][1]} decoding="async" />
+            <img
+              src={list[0][0]}
+              alt={list[0][1]}
+              width="1024"
+              height="640"
+              decoding="async"
+              fetchPriority="high"
+            />
           </div>
         </div>
       </section>
@@ -366,7 +373,14 @@ export default function Savio() {
               transition={{ delay: (i % 2) * 0.05 }}
             >
               <div>
-                <img src={src} alt={label} loading="lazy" decoding="async" />
+                <img
+                  src={src}
+                  alt={label}
+                  width="1024"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <figcaption>
                 <span>0{i + 1}</span>

@@ -171,12 +171,21 @@ const UrbanKey = () => {
         </div>
         <div className={s.heroVisual}>
           <div className={s.desktopShot}>
-            <img src={screens[0][0]} alt="UrbanKey desktop" decoding="async" />
+            <img
+              src={screens[0][0]}
+              alt="UrbanKey desktop"
+              width="1024"
+              height="640"
+              decoding="async"
+              fetchPriority="high"
+            />
           </div>
           <div className={s.mobileShot}>
             <img
               src={`/screens/urbankey-mobile-${lang === 'ru' || lang === 'uz' ? lang : 'en'}.webp`}
               alt="UrbanKey mobile"
+              width="390"
+              height="844"
               loading="lazy"
               decoding="async"
             />
@@ -214,7 +223,7 @@ const UrbanKey = () => {
               viewport={{ once: true, amount: 0.02 }}
               transition={{ delay: (i % 2) * 0.05 }}
             >
-              <div><img src={src} alt={label} loading="lazy" decoding="async" /></div>
+              <div><img src={src} alt={label} width="1024" height="640" loading="lazy" decoding="async" /></div>
               <figcaption><span>0{i + 1}</span>{label}</figcaption>
             </motion.figure>
           ))}

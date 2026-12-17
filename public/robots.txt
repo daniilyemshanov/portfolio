@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://daniil-yemshanov.vercel.app/sitemap.xml
+Sitemap: https://yemshanov.dev/sitemap.xml

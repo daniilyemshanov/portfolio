@@ -11,11 +11,15 @@ const certificateMeta = [
         key: 'cefr',
         image: '/images/certificates/cefr-b1-english.png',
         alt: 'CEFR B1 English Proficiency Certificate',
+        width: 905,
+        height: 1280,
     },
     {
         key: 'itAcademy',
         image: '/images/certificates/it-academy-frontend.png',
         alt: 'IT-Academy Front-end Development Certificate',
+        width: 1280,
+        height: 904,
     },
 ]
 
@@ -79,7 +83,14 @@ const Certificates = () => {
                                     onClick={() => setActive({ ...cert, info })}
                                     aria-label={`${t.certificates.viewFull} — ${info.title}`}
                                 >
-                                    <img src={cert.image} alt={cert.alt} loading="lazy" />
+                                    <img
+                                        src={cert.image}
+                                        alt={cert.alt}
+                                        width={cert.width}
+                                        height={cert.height}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
 
                                     <span className={s.zoomHint}>
                                         <ZoomIn size={15} />
@@ -135,7 +146,13 @@ const Certificates = () => {
                             </button>
 
                             <div className={s.modalImage}>
-                                <img src={active.image} alt={active.alt} />
+                                <img
+                                    src={active.image}
+                                    alt={active.alt}
+                                    width={active.width}
+                                    height={active.height}
+                                    decoding="async"
+                                />
                             </div>
 
                             <div className={s.modalInfo}>
